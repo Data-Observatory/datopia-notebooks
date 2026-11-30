@@ -37,7 +37,8 @@ do-datopia-notebooks/
 │   ├── sociologia/
 │   │   └── ine/
 │   ├── geografia-social/
-│   │   └── subdere/
+│   │   ├── subdere/
+│   │   └── osm/                ← puntos de interés de OpenStreetMap (ODbL)
 │   ├── interoperabilidad/        ← demo que une 4 fuentes (sin datos propios)
 │   │   ├── aire-salud/
 │   │   └── grafo/                ← grafo de conexiones entre datasets (visor HTML + módulo)
@@ -357,6 +358,31 @@ Trampas:
 - La tabla de cambios escribe los nombres como la ley (con erratas); los nombres oficiales salen de las fotos.
 - Antártica Chilena (`12202`) sin geometría ni superficie.
 - `ST_Transform(geometry, 'EPSG:4326', 'EPSG:32719', always_xy := true)` (sin `always_xy` los ejes se invierten).
+
+### geografia-social / osm
+
+**Ruta S3 (base):** `s3://do-datopia/categoria=geografia-social/pais=cl/fuente=osm/` — dos tablas:
+
+| `tipo=` / `version=` | Contenido | Escala |
+|---|---|---|
+| `puntos-interes/version=v1` | Puntos de interés de OpenStreetMap (GeoParquet 1.1, puntos): clase, nombre, `tags` (JSON), `cut_*` de la DPA vigente | ~410 mil filas la foto más reciente (2026-11), ~4,2 M en total |
+| `puntos-interes-cambios/version=v1` | Altas, bajas y modificaciones netas entre fotos consecutivas | ~760 mil filas en total |
+
+**Particiones:** `snapshot_date=YYYY-MM-DD/part-<run_id>-00000.parquet` en ambas (en cambios, la fecha es la foto **nueva**
+del intervalo; 2014-01-01 no tiene partición de cambios). Leer rutas desde `manifest.json` (`parts[].file`).
+**Cobertura:** fotos anuales (1 de enero) 2014-01-01 → 2026-01-01, mensuales desde 2026-09-01 (actualización mensual).
+**Licencia:** ODbL 1.0, «© OpenStreetMap contributors» (https://www.openstreetmap.org/copyright).
+
+Trampas:
+- **Siempre filtrar por `snapshot_date`** (o leer la ruta de una foto): cada foto es una copia completa; no sumar fotos.
+- Intervalos no uniformes (365/366, 243 para 2026-01-01 → 2026-09-01, ~30): normalizar por `dias_entre_snapshots`.
+- `cut_*` son de la DPA vigente en la fecha (`dpa_snapshot_date`: 2010-03-11 hasta 2018-01-01, 2018-09-06 después):
+  unir con `division-territorial` (v1) por `cut_com` **y** `dpa_snapshot_date = snapshot_date` (con `hive_partitioning`,
+  `snapshot_date` de la DPA llega como DATE: castear a texto).
+- La clave es `(osm_type, osm_id)`; `tags` es JSON en texto (`tags->>'clave'`); `tags_diff` es
+  `{"agregados", "eliminados", "modificados"}`.
+- `posible_remapeo` es heurístico (pares baja/alta, mismo nombre, ≤ 25 m); `distancia_m` es entre puntos representativos.
+- Los datos de OSM **no se fusionan con otros datasets**; los cruces viven en notebooks y lo derivado lleva el aviso ODbL.
 
 ### interoperabilidad / aire-salud
 

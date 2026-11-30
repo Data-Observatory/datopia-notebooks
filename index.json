@@ -136,6 +136,25 @@
     }
   },
   {
+    "id": "osm",
+    "path": "notebooks/geografia-social/osm/demo.ipynb",
+    "format": "GeoParquet",
+    "es": {
+      "name": "OpenStreetMap — Puntos de interés de Chile",
+      "category": "Geografía social",
+      "source": "OpenStreetMap (© colaboradores de OpenStreetMap, ODbL 1.0); extractos de Chile de Geofabrik",
+      "coverage": "Fotos anuales desde 2014-01-01 y mensuales desde 2026-09-01 (actualización mensual), más la tabla de cambios entre fotos",
+      "description": "Puntos de interés de Chile en OpenStreetMap (servicios, comercio, salud, turismo, paraderos, lugares, elementos naturales) en fotos fechadas, como puntos con los códigos de comuna, provincia y región vigentes en cada fecha, y las altas, bajas y modificaciones entre fotos consecutivas."
+    },
+    "en": {
+      "name": "OpenStreetMap — Points of interest in Chile",
+      "category": "Social geography",
+      "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0); Chile extracts by Geofabrik",
+      "coverage": "Yearly snapshots since 2014-01-01 and monthly since 2026-09-01 (updated monthly), plus the change table between snapshots",
+      "description": "Points of interest of Chile in OpenStreetMap (services, shops, health, tourism, transport stops, places, natural features) as dated snapshots, as points with the municipality, province and region codes in force on each date, and the additions, removals and modifications between consecutive snapshots."
+    }
+  },
+  {
     "id": "sinca",
     "path": "notebooks/medio-fisico/sinca/demo.ipynb",
     "format": "Parquet",
