@@ -2,7 +2,7 @@
 
 [![Licencia](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)]()
-[![Datasets](https://img.shields.io/badge/datasets-6-green.svg)]()
+[![Datasets](https://img.shields.io/badge/datasets-7-green.svg)]()
 [![Actualización](https://img.shields.io/badge/actualización-diaria-brightgreen.svg)]()
 [![Región](https://img.shields.io/badge/AWS-us--west--2-orange.svg)]()
 
@@ -24,6 +24,7 @@ sin infraestructura propia. Compatible con Google Colab y entornos locales.
 | Salud | DEIS — Atenciones de Urgencia | 2008 → hoy (diario, red pública) | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Data-Observatory/datopia-notebooks/blob/main/notebooks/salud/deis-atenciones-urgencia/demo.ipynb) |
 | Sociología | INE — Censos de Población y Vivienda | Censos 2017 y 2024 (microdatos por vivienda, hogar y persona) | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Data-Observatory/datopia-notebooks/blob/main/notebooks/sociologia/ine/demo.ipynb) |
 | Geografía social | SUBDERE — División Político Administrativa (límites comunales) | Fotos de 2000-05-08 a 2018-09-06 (346 comunas, 16 regiones) | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Data-Observatory/datopia-notebooks/blob/main/notebooks/geografia-social/subdere/demo.ipynb) |
+| Geografía social | OpenStreetMap — Puntos de interés de Chile (© OpenStreetMap contributors, ODbL 1.0) | Fotos anuales desde 2014, mensuales desde 2026-09 (mensual), más los cambios entre fotos | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Data-Observatory/datopia-notebooks/blob/main/notebooks/geografia-social/osm/demo.ipynb) |
 | Interoperabilidad | Aire y salud — demo de interoperabilidad (SINCA × DEIS REM × INE Censos × SUBDERE) | Aire: 1971 → hoy (diario). Salud: 2009 → hoy (mensual). Población: censo 2024 | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Data-Observatory/datopia-notebooks/blob/main/notebooks/interoperabilidad/aire-salud/demo.ipynb) |
 
 El catálogo de notebooks está disponible en formato JSON (ES/EN) en
