@@ -61,6 +61,24 @@ Cada dataset vive en `notebooks/<categoria>/<fuente>/`. Al agregar un nuevo data
    `python scripts/build_index.py`; commitear `index.json` junto con el resto.
 6. Opcional, si el texto de `coverage` usa cifras reales: agregar una función en
    `scripts/compute_stats.py` y correr `python scripts/compute_stats.py <fuente>`.
+7. **Regenerar el grafo** (después de que el dataset esté en el modelo público
+   `https://datopia.dataobservatory.net/_meta/datamodel.json`): en `notebooks/interoperabilidad/grafo` correr el
+   snippet de "Refrescar el visor" de su `AGENTS.md` (ver la sección **interoperabilidad / grafo** más abajo),
+   **quitar de `relaciones-objetivo.json` lo que el modelo público ya declara** (geometría, columnas, relaciones),
+   agregar las relaciones que existen pero no están declaradas y, si hay un notebook real que une datasets, una
+   entrada en `ejemplos`; commitear `grafo-datopia.html` junto con el JSON. Nunca editar el HTML a mano.
+8. **Documentación pública** (repo `datopia-docs`, rama `main`): una página del dataset en `es` y en `en`
+   (`src/content/docs/<idioma>/datasets/<fuente>.md`, mismo nombre de archivo en ambos), registrarla en la pestaña
+   *Datasets* de `astro.config.mjs`, sumar la fila en `datasets/index.md`, el notebook en `notebooks/index` y una entrada
+   en `recursos/novedades` (y en `legal/licencias-y-atribucion` si la licencia no es la habitual). Reutilizar los
+   hechos verificados de esta guía, sin copiar cifras que ya da el catálogo. `npm run build` debe pasar antes de
+   commitear (detalle en el `CLAUDE.md` de ese repo).
+9. Lista completa y ordenada entre repositorios (scraper, especificación en `datopia-back`, despliegue, notebooks,
+   grafo, docs): [`NEW_DATASETS_INSTRUCTIONS.md`](https://github.com/Data-Observatory/do-scrapers/blob/docs/new-dataset-checklist/NEW_DATASETS_INSTRUCTIONS.md)
+   en `do-scrapers` (rama `docs/new-dataset-checklist`, PR #89; cuando se fusione, leerlo en `main`). Este
+   repositorio no duplica ese checklist.
+10. Verificar antes de commitear: `python scripts/build_index.py --check`, `python scripts/build_snippets.py --check` y
+    `python scripts/check_moved.py`; y correr el notebook completo.
 
 ### Enlaces antiguos (notebooks que se movieron)
 
@@ -149,7 +167,8 @@ cada archivo está en su metadato `geo` (clave `version`; en DuckDB: `parquet_kv
 `key = 'geo'`) y, en los datasets nuevos, en el `schema_version` de su `manifest.json`.
 
 - **1.1 es el valor por defecto de los datasets nuevos** (p. ej. las paradas y los trazados del GTFS del DTPM,
-  verificado el 2026-11-12). **2.0 solo lo usa hoy `division-territorial` v2** (`geografia-social`). Los datos
+  verificado el 2026-11-12). **2.0 solo lo usa hoy `division-territorial`** (`geografia-social`, publicada solo como
+  `version=v1`: la antigua `v2` se fusionó en ella; sus nueve fotos declaran 2.0.0, verificado el 2026-12-03). Los datos
   de las posiciones (`fuente=red-movilidad`) declaran 1.0.0 (verificado en los 377 archivos diarios).
 - Un mismo árbol puede mezclar 1.x y 2.0: se lee sin problema.
 - **Lectores que abren 2.0:** pyarrow ≥ 20, geopandas ≥ 1.1, GDAL 3.11+ y DuckDB ≥ 1.4. **No lo abren Polars
@@ -319,13 +338,13 @@ Las otras dos tablas no tienen particiones (`part-00000.parquet`).
 union_by_name=true` (lo ausente queda nulo). El `dataset.json` del ancho describe las ~100 columnas.
 
 **Unir unidades (trampas):**
-- Solo `viviendas` trae `cod_comuna`; hogares y personas llegan a la comuna por su vivienda.
+- Solo `viviendas` trae `cut_com`; hogares y personas llegan a la comuna por su vivienda.
 - 2017: los ids son relativos a la zona → vivienda = (`id_zona_censal_local`, `id_vivienda`); `id_vivienda`
   solo no es único. 2024: `id_vivienda` es global. Unir con `IS NOT DISTINCT FROM` sobre
   `id_zona_censal_local` sirve para ambos años.
 - Hogar = vivienda + `id_hogar`; persona = hogar + `id_persona`.
 - `division-territorial-censal` en 2017 tiene una fila por zona: para comuna → región usar
-  `SELECT DISTINCT cod_comuna, ..., cod_region, nombre_region` (346 comunas, 16 regiones).
+  `SELECT DISTINCT cut_com, ..., cut_reg, nom_reg` (346 comunas, 16 regiones).
 - `tipo_registro` va en plural en los microdatos y en singular en el diccionario.
 
 Otras notas: `grupo_etario` es texto (ordenar a mano: `'5-9'` queda tras `'45-49'`); nombres de región/comuna
@@ -340,7 +359,7 @@ vienen en minúscula y sin tildes; las etiquetas cambian entre censos (`departam
 
 | `tipo=` / `version=` | Contenido | Escala |
 |---|---|---|
-| `division-territorial/version=v2` | Comunas con polígono (GeoParquet **2.0**), códigos CUT y nombres oficiales | 342–346 filas por foto, ~90 MB por foto |
+| `division-territorial/version=v1` | Comunas con polígono (los archivos declaran GeoParquet **2.0**), códigos CUT y nombres oficiales | 342–346 filas por foto, ~90 MB por foto |
 | `division-territorial-cambios/version=v1` | Un registro por unidad cambiada por cada ley/decreto, con `norma_url` | ~900 filas |
 
 **Particiones (solo `division-territorial`):** `snapshot_date=YYYY-MM-DD/part-<run_id>-00000.parquet`. Base
@@ -349,9 +368,13 @@ o glob `snapshot_date=*/part-*.parquet` (no el prefijo completo).
 **Columnas:** `cut_reg`, `cut_prov`, `cut_com` (texto con ceros), `nom_reg`, `abr_reg`, `nom_prov`, `nom_com`,
 `superficie` (km² oficial), `geometry`, `bbox_*`, `area_m2`, `perimeter_m`.
 **Cobertura:** estático (sin actualización periódica).
+**Versión única:** el catálogo público solo declara `v1` (la antigua `v2` se fusionó en ella). Cualquier ruta con
+`version=v2` o columnas antiguas (`cod_comuna`, `nombre_comuna`, `cod_region`…) está desactualizada: los nombres vigentes
+son los de arriba (`cut_*`, `nom_*`, `abr_reg`). Un test rápido: `parquet_kv_metadata(archivo)` con `key = 'geo'` da la versión
+de GeoParquet de cada foto.
 
 Trampas:
-- GeoParquet 2.0: requiere DuckDB ≥1.4 con `spatial` (con <1.4 falla); Polars no lo abre.
+- GeoParquet 2.0 (así declaran hoy las nueve fotos de `v1`): requiere DuckDB ≥1.4 con `spatial` (con <1.4 falla); Polars no lo abre.
 - La geometría es pesada: no traerla entera a pandas; `ST_Simplify(geometry, 0.003)` en DuckDB para mapas
   (`ST_SimplifyPreserveTopology` es ~30 veces más lento).
 - Al crear una región sus comunas cambian de código: comparar fotos con el puente de `traslado` de la tabla de cambios.
@@ -392,11 +415,11 @@ respiratorias de una comuna cuando sube el MP2,5?" uniendo los otros cuatro domi
 
 - **SINCA**: `tipo=medicion-diaria` (MP2,5 = `variable_fk` 13, promedio diario = `periodicidad_fk` 1) ×
   `tipo=estaciones` (`lon`/`lat`).
-- **DEIS**: hechos × `establecimientos-salud` (`cod_comuna`) × `codigos-rem` (prestaciones respiratorias
+- **DEIS**: hechos × `establecimientos-salud` (`cut_com`) × `codigos-rem` (prestaciones respiratorias
   `03020201` SBO, `03020301` neumonía, `03020401` otras, `03020402` asma; `col01` = total ambos sexos).
-- **INE**: censo 2024 (`version=v1w`), población comunal = `SUM(total_personas)` de `viviendas` filtrado por `cod_comuna`
+- **INE**: censo 2024 (`version=v1w`), población comunal = `SUM(total_personas)` de `viviendas` filtrado por `cut_com`
   (suma lo mismo que contar `personas` ⨝ `viviendas`, verificado en La Florida: 374 836, y evita leer `personas`).
-- **SUBDERE**: foto base `2018-09-06`, `ST_Contains(polígono, ST_Point(lon, lat))` para asignar estación → comuna.
+- **SUBDERE**: `division-territorial/version=v1`, foto base `2018-09-06`, `ST_Contains(polígono, ST_Point(lon, lat))` para asignar estación → comuna.
 
 Trampas:
 - `ST_Intersects` sobre la geometría WKB de SINCA no calza; usar `ST_Point(e.lon, e.lat)` con `ST_Contains`.
@@ -407,7 +430,7 @@ Trampas:
 - El nombre de un código REM puede cambiar entre años (`03020402`: «asma» en 2022, «exacerbación asma» desde 2023): agrupar
   por `cod_prestacion`, no por nombre (si no, la serie se parte). Inicio de 2022 con consultas respiratorias ~2× lo normal
   (rebrote COVID): la demo usa 2023–2024. Leer hechos del REM con lista de `year=AAAA/` (no glob completo) y filtrar
-  establecimientos por semi-join contra `establecimientos-salud.cod_comuna` (con cero: `09101`).
+  establecimientos por semi-join contra `establecimientos-salud.cut_com` (con cero: `09101`).
 - Comuna sin estación PM2,5: fallback a la más cercana (haversine al centroide del polígono).
 
 
@@ -441,9 +464,10 @@ reacomoda el resto; botones Animación y Reorganizar) y vista Tabla como equival
   que usan datasets del grafo (hoy `aire-salud`); `construir()` valida que cada id exista y la tarjeta muestra
   "Ejemplo real".
 
-- Al 2026-11-26: 36 datasets y 87 aristas; geometría declarada en `division-territorial` v1, SINCA
-  `estaciones`, DEIS `establecimientos-salud`, GTFS `stops` y `shapes-lineas`, y las posiciones.
-  `division-territorial` v2 ya no existe como nodo (se fusionó en v1).
+- Al 2026-12-03: 36 datasets y 87 aristas; geometría declarada en `division-territorial` (solo `v1`), SINCA
+  `estaciones`, DEIS `establecimientos-salud`, GTFS `stops` y `shapes-lineas`, y las posiciones. La antigua
+  `division-territorial` v2 se fusionó en `v1` y ya no es un nodo; DEIS `establecimientos-salud` e INE publican
+  `cut_com`/`nom_com` (ya no `cod_comuna`/`nombre_comuna`), así que `relaciones-objetivo.json` perdió esos supuestos.
 - Pendiente (#57): `sinca/estaciones` aún no publica `cut_com`/`cut_prov`/`cut_reg`.
 
 ---
