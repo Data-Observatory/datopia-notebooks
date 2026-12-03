@@ -5,4 +5,4 @@ CREATE VIEW deis_hechos AS SELECT * FROM read_parquet(['s3://do-datopia/categori
 CREATE VIEW deis_establecimientos AS SELECT * FROM read_parquet('s3://do-datopia/categoria=salud/pais=cl/fuente=deis/tipo=establecimientos-salud/version=v1/*.parquet');
 CREATE VIEW deis_codigos AS SELECT * FROM read_parquet('s3://do-datopia/categoria=salud/pais=cl/fuente=deis/tipo=codigos-rem/version=v1/part-00000.parquet');
 CREATE VIEW ine_viviendas AS SELECT * FROM read_parquet('s3://do-datopia/categoria=sociologia/pais=cl/fuente=ine/tipo=censos-poblacionales/version=v1w/year=2024/tipo_registro=viviendas/*.parquet');
-CREATE VIEW subdere_comunas AS SELECT * FROM read_parquet('s3://do-datopia/categoria=geografia-social/pais=cl/fuente=subdere/tipo=division-territorial/version=v2/snapshot_date=2018-09-06/part-*.parquet');
+CREATE VIEW subdere_comunas AS SELECT * FROM read_parquet('s3://do-datopia/categoria=geografia-social/pais=cl/fuente=subdere/tipo=division-territorial/version=v1/snapshot_date=2018-09-06/part-*.parquet');

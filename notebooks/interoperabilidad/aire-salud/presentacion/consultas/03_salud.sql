@@ -5,7 +5,7 @@ WHERE cod_prestacion IN ('03020201', '03020301', '03020401', '03020402')
   AND cod_col_numerica = 'col01'                    -- total, ambos sexos
   AND id_establecimiento IN (SELECT id_establecimiento
                              FROM deis_establecimientos
-                             WHERE cod_comuna = '13110')   -- La Florida
+                             WHERE cut_com = '13110')   -- La Florida
 GROUP BY ALL;
 
 CREATE TEMP TABLE diccionario AS
