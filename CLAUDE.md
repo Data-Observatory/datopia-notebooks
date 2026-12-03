@@ -69,10 +69,12 @@ Cada dataset vive en `notebooks/<categoria>/<fuente>/`. Al agregar un nuevo data
    entrada en `ejemplos`; commitear `grafo-datopia.html` junto con el JSON. Nunca editar el HTML a mano.
 8. **Documentación pública** (repo `datopia-docs`, rama `main`): una página del dataset en `es` y en `en`
    (`src/content/docs/<idioma>/datasets/<fuente>.md`, mismo nombre de archivo en ambos), registrarla en la pestaña
-   *Datasets* de `astro.config.mjs`, sumar la fila en `datasets/index.md`, el notebook en `notebooks/index` y una entrada
-   en `recursos/novedades` (y en `legal/licencias-y-atribucion` si la licencia no es la habitual). Reutilizar los
-   hechos verificados de esta guía, sin copiar cifras que ya da el catálogo. `npm run build` debe pasar antes de
-   commitear (detalle en el `CLAUDE.md` de ese repo).
+   *Datasets* de `astro.config.mjs` (grupo *Familias de datos*), sumar la fila en `datasets/index.md`, el notebook en
+   `notebooks/index`, una entrada en `recursos/novedades` y el dataset en las páginas que listan datasets a mano. Si la
+   licencia no es la habitual, el aviso de atribución va en la página del dataset (como en `datasets/osm.md`); las
+   páginas `legal/` son de sus responsables y no se tocan. Reutilizar los hechos verificados de esta guía, sin copiar
+   cifras que ya da el catálogo. `npm run build` debe pasar antes de commitear; después de subir a `main` hay que
+   correr a mano el workflow `Deploy` de ese repo para que el sitio cambie (detalle en el `CLAUDE.md` de ese repo).
 9. Lista completa y ordenada entre repositorios (scraper, especificación en `datopia-back`, despliegue, notebooks,
    grafo, docs): [`NEW_DATASETS_INSTRUCTIONS.md`](https://github.com/Data-Observatory/do-scrapers/blob/main/NEW_DATASETS_INSTRUCTIONS.md)
    en `do-scrapers` (rama `main`; repositorio privado de la organización). Este repositorio no duplica ese checklist.
