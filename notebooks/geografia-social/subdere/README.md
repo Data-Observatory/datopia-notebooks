@@ -10,7 +10,7 @@ provincia y comuna, en GeoParquet, más la tabla de cambios de la DPA desde 1992
 **Ruta S3:**
 ```
 s3://do-datopia/categoria=geografia-social/pais=cl/fuente=subdere/
-├── tipo=division-territorial/version=v2/
+├── tipo=division-territorial/version=v1/
 │   ├── snapshot_date=YYYY-MM-DD/part-<run_id>-00000.parquet   ← una foto por fecha (342–346 comunas)
 │   └── manifest.json                                         ← partes vigentes, filas y bytes por foto
 └── tipo=division-territorial-cambios/version=v1/
@@ -29,7 +29,8 @@ Para leer siempre la publicación vigente, tomar las rutas de `manifest.json` (c
 con un glob, usar `snapshot_date=*/part-*.parquet` y no el prefijo completo (ahí también está
 `manifest.json`).
 
-**GeoParquet 2.0.** La geometría usa el tipo `GEOMETRY` nativo de Parquet. La leen DuckDB ≥1.4
+**GeoParquet 2.0.** Los archivos de esta tabla declaran GeoParquet 2.0 (verificado el 2026-12-03 en las nueve
+fotos; se comprueba con `parquet_kv_metadata`, clave `geo`): la geometría usa el tipo `GEOMETRY` nativo de Parquet. La leen DuckDB ≥1.4
 (con `spatial`), GeoPandas ≥1.1, pyarrow ≥20 y GDAL ≥3.11. **Polars todavía no** (falla al abrir el
 archivo aunque no se pida la geometría), y DuckDB <1.4 con `spatial` cargado da error.
 
@@ -54,8 +55,12 @@ quedan invertidos).
 
 **Antártica Chilena** (`12202`) está en todas las fotos sin geometría ni superficie.
 
-**Relación con otras tablas.** `cod_comuna` del censo (INE) apunta a la versión `v1` de
-`division-territorial` (columnas `cod_*`/`nombre_*`); `v2` usa `cut_*`/`nom_*`. Ambas versiones
-conviven mientras los consumidores migran.
+**Versión única.** `division-territorial` se publica solo como `v1`: la antigua `v2` (GeoParquet 2.0) se
+fusionó en ella y el catálogo público solo declara `v1`. Cualquier ruta con `version=v2` o columnas antiguas
+(`cod_comuna`, `nombre_comuna`…) está desactualizada.
+
+**Relación con otras tablas.** Las columnas de código llevan el mismo nombre en todo el lakehouse: `cut_com`
+del censo (INE), de `establecimientos-salud` (DEIS) y de `division-territorial-censal` apuntan al `cut_com` de
+`division-territorial` (unir siempre por `cut_com` **y** `snapshot_date` cuando importa la vigencia).
 
 Licencia de los datos: CC BY-NC-SA 4.0.
