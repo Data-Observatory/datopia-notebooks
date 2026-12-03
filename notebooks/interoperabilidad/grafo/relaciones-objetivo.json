@@ -1,11 +1,8 @@
 {
   "descripcion": "Relaciones entre datasets que el grafo dibuja como 'objetivo': aún no están declaradas o publicadas, pero se asumen cerradas. Se muestran con línea punteada. Un símbolo de advertencia marca las que tienen un problema conocido; la relación teórica existe de todos modos.",
   "supuestos": [
-    "#56: códigos de comuna, provincia y región con los nombres oficiales cut_com, cut_prov y cut_reg en todos los datasets",
-    "#57: sinca estaciones publica cut_com, cut_prov y cut_reg",
-    "#59: division-territorial v1 queda con geometría (v2 se eliminó)"
+    "#57: sinca estaciones publica cut_com, cut_prov y cut_reg"
   ],
-  "renombres_codigos": {"cod_comuna": "cut_com", "cod_provincia": "cut_prov", "cod_region": "cut_reg"},
   "tabla_geografica": "geografia_social_cl_subdere_division_territorial_v1",
   "fusiones": [],
   "ejemplos": [
@@ -27,29 +24,27 @@
       ]
     }
   ],
-  "geometrias": [
-    {"dataset": "geografia_social_cl_subdere_division_territorial_v1", "geometry_type": "MultiPolygon", "issue": "#59"}
-  ],
+  "geometrias": [],
   "relaciones": [
     {
       "id": "obj.establecimientos.comuna",
       "desde": "salud_cl_deis_establecimientos_salud_v1", "hacia": "geografia_social_cl_subdere_division_territorial_v1",
       "columnas_desde": ["cut_com"], "columnas_hacia": ["cut_com"], "columnas_desde_hoy": ["cut_com"],
-      "issues": ["#56", "#59"], "vigencia": "establecimientos: fecha_apertura a fecha_cierre; comunas: snapshot_date",
+      "issues": [], "vigencia": "establecimientos: fecha_apertura a fecha_cierre; comunas: snapshot_date",
       "nota": "Hoy el dataset ya trae cut_com (y geometría), pero no declara la relación."
     },
     {
       "id": "obj.sinca-estaciones.comuna",
       "desde": "medio_fisico_cl_sinca_estaciones_v1", "hacia": "geografia_social_cl_subdere_division_territorial_v1",
       "columnas_desde": ["cut_com"], "columnas_hacia": ["cut_com"], "columnas_desde_hoy": [],
-      "issues": ["#57", "#59"], "vigencia": "estaciones: fecha_inicio a fecha_fin; comunas: snapshot_date",
+      "issues": ["#57"], "vigencia": "estaciones: fecha_inicio a fecha_fin; comunas: snapshot_date",
       "nota": "La columna se rellena con un cruce punto-en-polígono al actualizar las estaciones."
     },
     {
       "id": "obj.cambios.comuna",
       "desde": "geografia_social_cl_subdere_division_territorial_cambios_v1", "hacia": "geografia_social_cl_subdere_division_territorial_v1",
       "columnas_desde": ["cut_anterior", "cut_nuevo"], "columnas_hacia": ["cut_com"],
-      "issues": ["#59"], "vigencia": "fecha_vigencia de la norma",
+      "issues": [], "vigencia": "fecha_vigencia de la norma",
       "nota": "Cada cambio legal apunta a la comuna antes y después de la ley."
     },
     {

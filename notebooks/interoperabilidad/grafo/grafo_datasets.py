@@ -2,7 +2,7 @@
 
 Entradas:
   - el modelo de datos público (`_meta/datamodel.json`): datasets, columnas, geometría y 39 llaves foráneas;
-  - `relaciones-objetivo.json`: relaciones que se asumen cerradas (issues #56 a #59) más las que existen
+  - `relaciones-objetivo.json`: relaciones que se asumen cerradas (hoy, el issue #57) más las que existen
     pero aún no están declaradas.
 
 Reglas del grafo:
