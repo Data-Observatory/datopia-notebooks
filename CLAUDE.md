@@ -63,7 +63,7 @@ Cada dataset vive en `notebooks/<categoria>/<fuente>/`. Al agregar un nuevo data
    `scripts/compute_stats.py` y correr `python scripts/compute_stats.py <fuente>`.
 7. **Regenerar el grafo** (después de que el dataset esté en el modelo público
    `https://datopia.dataobservatory.net/_meta/datamodel.json`): en `notebooks/interoperabilidad/grafo` correr el
-   snippet de "Refrescar el visor" de su `AGENTS.md` (ver la sección **interoperabilidad / grafo** más abajo),
+   snippet que regenera el visor (sección **interoperabilidad / grafo** más abajo),
    **quitar de `relaciones-objetivo.json` lo que el modelo público ya declara** (geometría, columnas, relaciones),
    agregar las relaciones que existen pero no están declaradas y, si hay un notebook real que une datasets, una
    entrada en `ejemplos`; commitear `grafo-datopia.html` junto con el JSON. Nunca editar el HTML a mano.
@@ -74,9 +74,8 @@ Cada dataset vive en `notebooks/<categoria>/<fuente>/`. Al agregar un nuevo data
    hechos verificados de esta guía, sin copiar cifras que ya da el catálogo. `npm run build` debe pasar antes de
    commitear (detalle en el `CLAUDE.md` de ese repo).
 9. Lista completa y ordenada entre repositorios (scraper, especificación en `datopia-back`, despliegue, notebooks,
-   grafo, docs): [`NEW_DATASETS_INSTRUCTIONS.md`](https://github.com/Data-Observatory/do-scrapers/blob/docs/new-dataset-checklist/NEW_DATASETS_INSTRUCTIONS.md)
-   en `do-scrapers` (rama `docs/new-dataset-checklist`, PR #89; cuando se fusione, leerlo en `main`). Este
-   repositorio no duplica ese checklist.
+   grafo, docs): [`NEW_DATASETS_INSTRUCTIONS.md`](https://github.com/Data-Observatory/do-scrapers/blob/main/NEW_DATASETS_INSTRUCTIONS.md)
+   en `do-scrapers` (rama `main`; repositorio privado de la organización). Este repositorio no duplica ese checklist.
 10. Verificar antes de commitear: `python scripts/build_index.py --check`, `python scripts/build_snippets.py --check` y
     `python scripts/check_moved.py`; y correr el notebook completo.
 
