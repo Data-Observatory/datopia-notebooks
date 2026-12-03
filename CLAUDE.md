@@ -327,7 +327,7 @@ Trampas:
 | `tipo=` / `version=` | Contenido | Escala |
 |---|---|---|
 | `censos-poblacionales/version=v1w` | Microdatos Censos 2017 y 2024, formato **ancho** (una columna por variable) | ~62 M filas |
-| `censos-poblacionales/version=v1l` | Los mismos registros, formato **largo** (`pregunta`, `respuesta`) | ~1 600 M filas |
+| `censos-poblacionales/version=v1l` | Los mismos registros, formato **largo** (`pregunta`, `respuesta`) | ~1 360 M filas |
 | `division-territorial-censal/version=v1` | Geografía censal (2017: zona/localidad; 2024: comuna) | ~16 mil filas |
 | `preguntas-respuestas-censo/version=v1` | Diccionario de preguntas y respuestas (`descripcion_pregunta` = `pregunta` del largo) | ~1 200 filas |
 
@@ -351,7 +351,7 @@ Otras notas: `grupo_etario` es texto (ordenar a mano: `'5-9'` queda tras `'45-49
 vienen en minúscula y sin tildes; las etiquetas cambian entre censos (`departamento en edificio` 2017 →
 `departamento` 2024); el largo de 2024 omite respuestas vacías pero el de 2017 trae filas con `respuesta` nula
 (filtrar `respuesta IS NOT NULL` al comparar años); el diccionario da 10 preguntas de vivienda, 2 de hogar y 15 de persona con el mismo texto en ambos censos
-(el largo de 2017 trae datos de 8 de las 10 de vivienda); misma pregunta ≠ mismas etiquetas de respuesta; **no recorrer `personas` largo completo** (>1 300 M filas).
+(el largo de 2017 trae datos de 8 de las 10 de vivienda); misma pregunta ≠ mismas etiquetas de respuesta; **no recorrer `personas` largo completo** (>1 100 M filas).
 
 ### geografia-social / subdere
 

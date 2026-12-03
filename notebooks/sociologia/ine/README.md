@@ -15,7 +15,7 @@ s3://do-datopia/categoria=sociologia/pais=cl/fuente=ine/
 │   │   ├── year=YYYY/tipo_registro=<viviendas|hogares|personas>/part-NNNNN.parquet
 │   │   ├── dataset.json                               ← metadatos y descripción de cada columna
 │   │   └── manifest.json                              ← filas y bytes por partición
-│   └── version=v1l/                                   ← formato LARGO (~1.600 M de filas), mismas particiones
+│   └── version=v1l/                                   ← formato LARGO (~1.360 M de filas), mismas particiones
 ├── tipo=division-territorial-censal/version=v1/part-00000.parquet   ← geografía censal (~16 mil filas)
 └── tipo=preguntas-respuestas-censo/version=v1/part-00000.parquet    ← diccionario (~1.200 filas)
 ```
