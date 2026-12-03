@@ -41,14 +41,14 @@ de respuesta. Su `descripcion_pregunta` es el valor de `pregunta` del formato la
 `tipo_registro` va en singular (`vivienda`, `hogar`, `persona`); en los microdatos va en plural.
 
 **Cómo se conectan las unidades.**
-- **Solo `viviendas` trae `cod_comuna`** (en ambos censos). Hogares y personas llegan a la comuna por
+- **Solo `viviendas` trae `cut_com`** (en ambos censos). Hogares y personas llegan a la comuna por
   su vivienda.
 - **En 2017 los ids son relativos a la zona censal**: `id_vivienda` se repite entre zonas, por lo que
   la vivienda se identifica con (`id_zona_censal_local`, `id_vivienda`). En 2024 `id_vivienda` es
   global. Un `JOIN ... ON a.id_zona_censal_local IS NOT DISTINCT FROM b.id_zona_censal_local` resuelve
   ambos años con la misma consulta.
 - Hogar = `id_vivienda` + `id_hogar`; persona = hogar + `id_persona`.
-- `id_zona_censal_local` (2017) es clave foránea hacia `division-territorial-censal`. `cod_comuna` lo
+- `id_zona_censal_local` (2017) es clave foránea hacia `division-territorial-censal`. `cut_com` lo
   es hacia `division-territorial` de SUBDERE (`categoria=geografia-social`).
 
 **Geografía (`division-territorial-censal`).** En 2017 una fila por zona censal (urbana) o localidad
