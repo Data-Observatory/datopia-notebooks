@@ -1,5 +1,43 @@
 [
   {
+    "id": "aire-salud",
+    "path": "notebooks/interoperabilidad/aire-salud/demo.ipynb",
+    "format": "Parquet",
+    "es": {
+      "name": "Aire y salud — demo de interoperabilidad",
+      "category": "Interoperabilidad",
+      "source": "SINCA × DEIS REM × INE Censos × SUBDERE",
+      "coverage": "Aire: 1971 → hoy (diario). Salud: 2009 → hoy (mensual). Población: censo 2024.",
+      "description": "Demostración del concepto de interoperabilidad: una sola pregunta (¿suben las consultas respiratorias de tu comuna cuando sube el material particulado?) respondida con una consulta que une cuatro dominios — calidad del aire, salud pública, censos de población y división territorial — mediante cuatro tipos de unión: espacial, territorial, semántica y temporal."
+    },
+    "en": {
+      "name": "Air and health — an interoperability demo",
+      "category": "Interoperability",
+      "source": "SINCA × DEIS REM × INE Censuses × SUBDERE",
+      "coverage": "Air: 1971 → today (daily). Health: 2009 → today (monthly). Population: 2024 census.",
+      "description": "A demonstration of the interoperability concept: one question (do respiratory consults in your commune rise when particulate matter does?) answered by a single query that joins four domains — air quality, public health, population censuses and territorial division — through four kinds of join: spatial, territorial, semantic and temporal."
+    }
+  },
+  {
+    "id": "deis-atenciones-urgencia",
+    "path": "notebooks/salud/deis-atenciones-urgencia/demo.ipynb",
+    "format": "Parquet",
+    "es": {
+      "name": "DEIS Atenciones de Urgencia",
+      "category": "Salud",
+      "source": "DEIS — Atenciones de Urgencia",
+      "coverage": "2008 → hoy (diario, red pública)",
+      "description": "Atenciones de urgencia diarias de la red pública de salud por establecimiento, causa y grupo de edad, con su diccionario de causas."
+    },
+    "en": {
+      "name": "DEIS Emergency-Care Visits",
+      "category": "Health",
+      "source": "DEIS — Emergency-Care Visits",
+      "coverage": "2008 → today (daily, public network)",
+      "description": "Daily emergency-care visits of Chile's public health network by facility, cause and age group, with its causes lookup."
+    }
+  },
+  {
     "id": "deis-rem",
     "path": "notebooks/salud/deis-rem/demo.ipynb",
     "format": "Parquet",
@@ -60,6 +98,25 @@
     ]
   },
   {
+    "id": "grafo",
+    "path": "notebooks/interoperabilidad/grafo/demo.ipynb",
+    "format": "Parquet / GeoParquet",
+    "es": {
+      "name": "Grafo de datasets",
+      "category": "Interoperabilidad",
+      "source": "Modelo de datos público de Datopia (_meta/datamodel.json)",
+      "coverage": "Todos los datasets publicados (grafo hoy y objetivo)",
+      "description": "Grafo interactivo de cómo se conectan los datasets: llaves foráneas por tabla común, geometrías y capa espacial hacia las comunas."
+    },
+    "en": {
+      "name": "Dataset graph",
+      "category": "Interoperability",
+      "source": "Datopia public data model (_meta/datamodel.json)",
+      "coverage": "Every published dataset (graph today and target state)",
+      "description": "Interactive graph of how datasets connect: foreign keys through a common table, geometries and a spatial layer to the comunas."
+    }
+  },
+  {
     "id": "ine",
     "path": "notebooks/sociologia/ine/demo.ipynb",
     "format": "Parquet",
@@ -76,6 +133,25 @@
       "source": "INE — Population and Housing Censuses",
       "coverage": "2017 and 2024 censuses (microdata by dwelling, household and person)",
       "description": "Microdata of the INE Population and Housing Censuses in wide and long format, with census geography and a questions dictionary."
+    }
+  },
+  {
+    "id": "osm",
+    "path": "notebooks/geografia-social/osm/demo.ipynb",
+    "format": "GeoParquet",
+    "es": {
+      "name": "OpenStreetMap — Puntos de interés de Chile",
+      "category": "Geografía social",
+      "source": "OpenStreetMap (© colaboradores de OpenStreetMap, ODbL 1.0); extractos de Chile de Geofabrik",
+      "coverage": "Fotos anuales desde 2014-01-01 y mensuales desde 2026-09-01 (actualización mensual), más la tabla de cambios entre fotos",
+      "description": "Puntos de interés de Chile en OpenStreetMap (servicios, comercio, salud, turismo, paraderos, lugares, elementos naturales) en fotos fechadas, como puntos con los códigos de comuna, provincia y región vigentes en cada fecha, y las altas, bajas y modificaciones entre fotos consecutivas."
+    },
+    "en": {
+      "name": "OpenStreetMap — Points of interest in Chile",
+      "category": "Social geography",
+      "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0); Chile extracts by Geofabrik",
+      "coverage": "Yearly snapshots since 2014-01-01 and monthly since 2026-09-01 (updated monthly), plus the change table between snapshots",
+      "description": "Points of interest of Chile in OpenStreetMap (services, shops, health, tourism, transport stops, places, natural features) as dated snapshots, as points with the municipality, province and region codes in force on each date, and the additions, removals and modifications between consecutive snapshots."
     }
   },
   {
