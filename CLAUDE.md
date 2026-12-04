@@ -38,7 +38,7 @@ do-datopia-notebooks/
 │   │   └── ine/
 │   ├── geografia-social/
 │   │   ├── subdere/
-│   │   └── osm/                ← puntos de interés de OpenStreetMap (ODbL)
+│   │   └── osm/                ← OpenStreetMap de Chile (ODbL): cuatro notebooks (POI, edificios, infraestructura, territorio natural)
 │   ├── interoperabilidad/        ← demo que une 4 fuentes (sin datos propios)
 │   │   ├── aire-salud/
 │   │   └── grafo/                ← grafo de conexiones entre datasets (visor HTML + módulo)
@@ -385,16 +385,28 @@ Trampas:
 
 ### geografia-social / osm
 
-**Ruta S3 (base):** `s3://do-datopia/categoria=geografia-social/pais=cl/fuente=osm/` — dos tablas:
+Una sola carpeta, `notebooks/geografia-social/osm/`, con **cuatro notebooks** (una entrada `osm` en `meta.json`/`index.json`,
+`path` = `demo.ipynb`, y los cuatro en el campo opcional `notebooks`). Las tablas viven en **tres categorías** de S3, todas
+bajo `fuente=osm`:
 
-| `tipo=` / `version=` | Contenido | Escala |
+| Notebook | Tablas (`tipo=`, todas `version=v1`, cada una con su `<tipo>-cambios`) | Categoría en S3 |
 |---|---|---|
-| `puntos-interes/version=v1` | Puntos de interés de OpenStreetMap (GeoParquet 1.1, puntos): clase, nombre, `tags` (JSON), `cut_*` de la DPA vigente | ~410 mil filas la foto más reciente (2026-11), ~4,2 M en total |
-| `puntos-interes-cambios/version=v1` | Altas, bajas y modificaciones netas entre fotos consecutivas | ~760 mil filas en total |
+| `demo.ipynb` | `puntos-interes` | `geografia-social` |
+| `edificios-direcciones.ipynb` | `edificios`, `direcciones` | `geografia-social` |
+| `infraestructura.ipynb` | `red-vial`, `red-ferroviaria` | `transporte` |
+| `infraestructura.ipynb` | `red-electrica`, `elementos-puntuales` | `geografia-social` |
+| `territorio-natural.ipynb` | `uso-suelo`, `cobertura-natural`, `areas-protegidas`, `cursos-agua` | `medio-fisico` |
 
-**Particiones:** `snapshot_date=YYYY-MM-DD/part-<run_id>-00000.parquet` en ambas (en cambios, la fecha es la foto **nueva**
-del intervalo; 2014-01-01 no tiene partición de cambios). Leer rutas desde `manifest.json` (`parts[].file`).
+Ruta: `s3://do-datopia/categoria=<categoria>/pais=cl/fuente=osm/tipo=<tipo>/version=v1/`. Escala orientativa: ~410 mil filas
+de puntos de interés la foto más reciente; `red-vial` ~2,8 M de filas de cambios; `cobertura-natural` ~2 M de filas
+sumando las 17 fotos.
+
+**Particiones:** `snapshot_date=YYYY-MM-DD/part-<run_id>-00000.parquet` (en cambios, la fecha es la foto **nueva**
+del intervalo; 2014-01-01 no tiene partición de cambios). Leer rutas desde `manifest.json` (`parts[].file`; trae
+`row_count`, `bytes` y, en las tablas de fotos, `dpa_snapshot_date` y `cut_com_share`).
 **Cobertura:** fotos anuales (1 de enero) 2014-01-01 → 2026-01-01, mensuales desde 2026-09-01 (actualización mensual).
+**Formato:** GeoParquet 1.1; los archivos van ordenados por Hilbert con row groups de 75 000 filas, así que un filtro por
+caja (`bbox_xmin <= lon_max AND bbox_xmax >= lon_min`, igual en y; `lon`/`lat` en puntos) salta bloques enteros.
 **Licencia:** ODbL 1.0, «© OpenStreetMap contributors» (https://www.openstreetmap.org/copyright).
 
 Trampas:
@@ -402,10 +414,24 @@ Trampas:
 - Intervalos no uniformes (365/366, 243 para 2026-01-01 → 2026-09-01, ~30): normalizar por `dias_entre_snapshots`.
 - `cut_*` son de la DPA vigente en la fecha (`dpa_snapshot_date`: 2010-03-11 hasta 2018-01-01, 2018-09-06 después):
   unir con `division-territorial` (v1) por `cut_com` **y** `dpa_snapshot_date = snapshot_date` (con `hive_partitioning`,
-  `snapshot_date` de la DPA llega como DATE: castear a texto).
+  `snapshot_date` de la DPA llega como DATE: castear a texto). En líneas y polígonos, cada elemento se asigna **entero** a
+  **una** comuna (no se recorta); `metodo_comuna` es `dentro`, `cercano` o `sin_comuna` (los parques marinos no tienen comuna).
 - La clave es `(osm_type, osm_id)`; `tags` es JSON en texto (`tags->>'clave'`); `tags_diff` es
   `{"agregados", "eliminados", "modificados"}`.
-- `posible_remapeo` es heurístico (pares baja/alta, mismo nombre, ≤ 25 m); `distancia_m` es entre puntos representativos.
+- Superficie y largo: usar `area_ea_m2` y `perimeter_geod_m` / `length_geod_m`, no `area_m2`, `perimeter_m` ni `length_m`
+  (sesgados).
+- Las tablas de cambios nuevas (todas menos `puntos-interes-cambios`) **no traen `motivo`** ni `dpa_snapshot_date`: traen
+  `tipo_cambio`, las banderas `cambio_geometria` / `cambio_nombre` / `cambio_clase` / `cambio_tags`, `tags_diff` y las
+  columnas `*_anterior`. Una carga masiva se reconoce por el mes de `osm_timestamp_utc` de las altas.
+- `cobertura-natural` mezcla clases de cobertura con accidentes geográficos de polígonos enormes (`bay`, `peninsula`,
+  `coastline`): filtrar las clases de cobertura. `natural=wood` (cobertura) y `landuse=forest` (uso de suelo) son criterios
+  distintos y no se suman. Las superficies de `areas-protegidas` se superponen entre sí (parques marinos, reservas de la
+  biósfera): no sumarlas.
+- Las tablas se superponen entre sí (un bosque dentro de un parque, atravesado por un río): no sumar superficies entre tablas.
+- `posible_remapeo` (en `puntos-interes-cambios`) es heurístico (pares baja/alta, mismo nombre, ≤ 25 m); `distancia_m` es
+  entre puntos representativos.
+- DuckDB 2.x en Jupyter sin `ipywidgets` falla en `SET enable_progress_bar=false`: envolverlo en `try/except duckdb.Error`
+  (los tres notebooks nuevos lo hacen; `demo.ipynb` y otros aún no).
 - Los datos de OSM **no se fusionan con otros datasets**; los cruces viven en notebooks y lo derivado lleva el aviso ODbL.
 
 ### interoperabilidad / aire-salud

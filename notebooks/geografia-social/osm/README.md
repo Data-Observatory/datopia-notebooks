@@ -1,10 +1,19 @@
-# OpenStreetMap — Puntos de interés de Chile
+# OpenStreetMap — Chile
 
-Puntos de interés (POI) de Chile en **OpenStreetMap**, como fotos fechadas del extracto de Chile de
-Geofabrik, en GeoParquet 1.1 (puntos), más la tabla de cambios entre fotos consecutivas. El notebook
-`demo.ipynb` lee una foto con poda espacial, cuenta puntos por clase y por comuna (con los nombres de
-`division-territorial` de SUBDERE), sigue la evolución desde 2014, recorre la tabla de cambios y dibuja los
-nuevos puntos de salud de una comuna.
+**OpenStreetMap** de Chile como fotos fechadas del extracto de Chile de Geofabrik, en GeoParquet 1.1, más la
+tabla de cambios entre fotos consecutivas de cada capa. Cuatro notebooks, todos con la misma estructura (poda
+espacial, resumen por comuna con los nombres de `division-territorial` de SUBDERE, evolución desde 2014, tablas de
+cambios y mapas):
+
+| Notebook | Capas (`tipo=`) | Categoría en S3 |
+|---|---|---|
+| `demo.ipynb` | Puntos de interés (`puntos-interes`) | `geografia-social` |
+| `edificios-direcciones.ipynb` | Edificios y direcciones (`edificios`, `direcciones`) | `geografia-social` |
+| `infraestructura.ipynb` | Calles y ferrocarriles (`red-vial`, `red-ferroviaria`); red eléctrica y elementos puntuales (`red-electrica`, `elementos-puntuales`) | `transporte` y `geografia-social` |
+| `territorio-natural.ipynb` | Uso de suelo, cobertura natural, áreas protegidas y cursos de agua (`uso-suelo`, `cobertura-natural`, `areas-protegidas`, `cursos-agua`) | `medio-fisico` |
+
+Cada capa tiene su tabla `<tipo>-cambios`. Las rutas de abajo son las de los puntos de interés; las demás capas
+siguen el mismo patrón con su `tipo=` y su categoría.
 
 ## Notas sobre los datos
 
@@ -36,7 +45,7 @@ vigente en cada fecha (`dpa_snapshot_date`). Para traer nombres, unir por `cut_c
 `dpa_snapshot_date = snapshot_date` de `division-territorial`.
 
 **Cambios.** `puntos-interes-cambios` guarda la diferencia neta entre dos fotos (`alta`, `baja`,
-`modificacion`, con `motivo`, `tags_diff` y una marca heurística de re-mapeo). Los intervalos no son
+`modificacion`, con `motivo`, `tags_diff` y una marca heurística de re-mapeo en los puntos de interés; las demás capas no traen `motivo`, sino banderas de qué cambió). Los intervalos no son
 uniformes: normalizar por `dias_entre_snapshots`.
 
 **Lo mapeado, no lo existente.** Los conteos reflejan la actividad de la comunidad de OSM (campañas de
