@@ -40,8 +40,9 @@ mapas nacionales conviene simplificar en DuckDB (`ST_Simplify(geometry, 0.003)`)
 GeoPandas.
 
 **Códigos y nombres.** `cut_reg` (2 dígitos), `cut_prov` (3) y `cut_com` (5) son texto con ceros a
-la izquierda. Los nombres son los oficiales del Decreto 1.115 de 2018, con tildes, iguales en todas
-las fotos. La tabla de cambios, en cambio, escribe los nombres tal como la ley (con erratas, p. ej.
+la izquierda. Los nombres son los oficiales, con tildes, iguales en todas las fotos: parten de la
+tabla del Decreto 1.115 de 2018 y, donde las leyes escriben otro nombre, usan el de la ley
+(`Ránquil`, `Paihuano`, `Región del Libertador General Bernardo O'Higgins`; abreviatura `AyP`). La tabla de cambios, en cambio, escribe los nombres tal como la ley (con erratas, p. ej.
 `Hulapén`): para mostrar nombres, unir por código con una foto.
 
 **Cambios de código.** Al crear una región, sus comunas cambian de código (Valdivia `10501` →
