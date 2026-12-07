@@ -108,6 +108,248 @@
       "columnas_desde": ["bus_route_assigned"], "columnas_hacia": ["route_short_name"],
       "issues": [], "vigencia": "feed_id vigente en la fecha",
       "advertencia": "Que bus_route_assigned corresponda a route_short_name no está verificado."
+    },
+    {
+      "id": "obj.osm_direcciones_v1.comuna",
+      "desde": "geografia_social_cl_osm_direcciones_v1", "hacia": "geografia_social_cl_subdere_division_territorial_v1",
+      "columnas_desde": ["cut_com", "dpa_snapshot_date"], "columnas_hacia": ["cut_com", "snapshot_date"], "columnas_desde_hoy": ["cut_com", "dpa_snapshot_date"],
+      "issues": [], "vigencia": "dpa_snapshot_date: última partición de division-territorial <= snapshot_date",
+      "nota": "El spec documenta cut_com, pero no hay llave foránea declarada porque la llave de division-territorial es (cut_com, snapshot_date). cut_com es nulo cuando metodo_comuna = sin_comuna."
+    },
+    {
+      "id": "obj.osm_edificios_v1.comuna",
+      "desde": "geografia_social_cl_osm_edificios_v1", "hacia": "geografia_social_cl_subdere_division_territorial_v1",
+      "columnas_desde": ["cut_com", "dpa_snapshot_date"], "columnas_hacia": ["cut_com", "snapshot_date"], "columnas_desde_hoy": ["cut_com", "dpa_snapshot_date"],
+      "issues": [], "vigencia": "dpa_snapshot_date: última partición de division-territorial <= snapshot_date",
+      "nota": "El spec documenta cut_com, pero no hay llave foránea declarada porque la llave de division-territorial es (cut_com, snapshot_date). cut_com es nulo cuando metodo_comuna = sin_comuna."
+    },
+    {
+      "id": "obj.osm_elementos_puntuales_v1.comuna",
+      "desde": "geografia_social_cl_osm_elementos_puntuales_v1", "hacia": "geografia_social_cl_subdere_division_territorial_v1",
+      "columnas_desde": ["cut_com", "dpa_snapshot_date"], "columnas_hacia": ["cut_com", "snapshot_date"], "columnas_desde_hoy": ["cut_com", "dpa_snapshot_date"],
+      "issues": [], "vigencia": "dpa_snapshot_date: última partición de division-territorial <= snapshot_date",
+      "nota": "El spec documenta cut_com, pero no hay llave foránea declarada porque la llave de division-territorial es (cut_com, snapshot_date). cut_com es nulo cuando metodo_comuna = sin_comuna."
+    },
+    {
+      "id": "obj.osm_puntos_interes_v1.comuna",
+      "desde": "geografia_social_cl_osm_puntos_interes_v1", "hacia": "geografia_social_cl_subdere_division_territorial_v1",
+      "columnas_desde": ["cut_com", "dpa_snapshot_date"], "columnas_hacia": ["cut_com", "snapshot_date"], "columnas_desde_hoy": ["cut_com", "dpa_snapshot_date"],
+      "issues": [], "vigencia": "dpa_snapshot_date: última partición de division-territorial <= snapshot_date",
+      "nota": "El spec documenta cut_com, pero no hay llave foránea declarada porque la llave de division-territorial es (cut_com, snapshot_date). cut_com es nulo cuando metodo_comuna = sin_comuna."
+    },
+    {
+      "id": "obj.osm_red_electrica_v1.comuna",
+      "desde": "geografia_social_cl_osm_red_electrica_v1", "hacia": "geografia_social_cl_subdere_division_territorial_v1",
+      "columnas_desde": ["cut_com", "dpa_snapshot_date"], "columnas_hacia": ["cut_com", "snapshot_date"], "columnas_desde_hoy": ["cut_com", "dpa_snapshot_date"],
+      "issues": [], "vigencia": "dpa_snapshot_date: última partición de division-territorial <= snapshot_date",
+      "nota": "El spec documenta cut_com, pero no hay llave foránea declarada porque la llave de division-territorial es (cut_com, snapshot_date). cut_com es nulo cuando metodo_comuna = sin_comuna."
+    },
+    {
+      "id": "obj.osm_areas_protegidas_v1.comuna",
+      "desde": "medio_fisico_cl_osm_areas_protegidas_v1", "hacia": "geografia_social_cl_subdere_division_territorial_v1",
+      "columnas_desde": ["cut_com", "dpa_snapshot_date"], "columnas_hacia": ["cut_com", "snapshot_date"], "columnas_desde_hoy": ["cut_com", "dpa_snapshot_date"],
+      "issues": [], "vigencia": "dpa_snapshot_date: última partición de division-territorial <= snapshot_date",
+      "nota": "El spec documenta cut_com, pero no hay llave foránea declarada porque la llave de division-territorial es (cut_com, snapshot_date). cut_com es nulo cuando metodo_comuna = sin_comuna."
+    },
+    {
+      "id": "obj.osm_cobertura_natural_v1.comuna",
+      "desde": "medio_fisico_cl_osm_cobertura_natural_v1", "hacia": "geografia_social_cl_subdere_division_territorial_v1",
+      "columnas_desde": ["cut_com", "dpa_snapshot_date"], "columnas_hacia": ["cut_com", "snapshot_date"], "columnas_desde_hoy": ["cut_com", "dpa_snapshot_date"],
+      "issues": [], "vigencia": "dpa_snapshot_date: última partición de division-territorial <= snapshot_date",
+      "nota": "El spec documenta cut_com, pero no hay llave foránea declarada porque la llave de division-territorial es (cut_com, snapshot_date). cut_com es nulo cuando metodo_comuna = sin_comuna."
+    },
+    {
+      "id": "obj.osm_cursos_agua_v1.comuna",
+      "desde": "medio_fisico_cl_osm_cursos_agua_v1", "hacia": "geografia_social_cl_subdere_division_territorial_v1",
+      "columnas_desde": ["cut_com", "dpa_snapshot_date"], "columnas_hacia": ["cut_com", "snapshot_date"], "columnas_desde_hoy": ["cut_com", "dpa_snapshot_date"],
+      "issues": [], "vigencia": "dpa_snapshot_date: última partición de division-territorial <= snapshot_date",
+      "nota": "El spec documenta cut_com, pero no hay llave foránea declarada porque la llave de division-territorial es (cut_com, snapshot_date). cut_com es nulo cuando metodo_comuna = sin_comuna."
+    },
+    {
+      "id": "obj.osm_uso_suelo_v1.comuna",
+      "desde": "medio_fisico_cl_osm_uso_suelo_v1", "hacia": "geografia_social_cl_subdere_division_territorial_v1",
+      "columnas_desde": ["cut_com", "dpa_snapshot_date"], "columnas_hacia": ["cut_com", "snapshot_date"], "columnas_desde_hoy": ["cut_com", "dpa_snapshot_date"],
+      "issues": [], "vigencia": "dpa_snapshot_date: última partición de division-territorial <= snapshot_date",
+      "nota": "El spec documenta cut_com, pero no hay llave foránea declarada porque la llave de division-territorial es (cut_com, snapshot_date). cut_com es nulo cuando metodo_comuna = sin_comuna."
+    },
+    {
+      "id": "obj.osm_red_ferroviaria_v1.comuna",
+      "desde": "transporte_cl_osm_red_ferroviaria_v1", "hacia": "geografia_social_cl_subdere_division_territorial_v1",
+      "columnas_desde": ["cut_com", "dpa_snapshot_date"], "columnas_hacia": ["cut_com", "snapshot_date"], "columnas_desde_hoy": ["cut_com", "dpa_snapshot_date"],
+      "issues": [], "vigencia": "dpa_snapshot_date: última partición de division-territorial <= snapshot_date",
+      "nota": "El spec documenta cut_com, pero no hay llave foránea declarada porque la llave de division-territorial es (cut_com, snapshot_date). cut_com es nulo cuando metodo_comuna = sin_comuna."
+    },
+    {
+      "id": "obj.osm_red_vial_v1.comuna",
+      "desde": "transporte_cl_osm_red_vial_v1", "hacia": "geografia_social_cl_subdere_division_territorial_v1",
+      "columnas_desde": ["cut_com", "dpa_snapshot_date"], "columnas_hacia": ["cut_com", "snapshot_date"], "columnas_desde_hoy": ["cut_com", "dpa_snapshot_date"],
+      "issues": [], "vigencia": "dpa_snapshot_date: última partición de division-territorial <= snapshot_date",
+      "nota": "El spec documenta cut_com, pero no hay llave foránea declarada porque la llave de division-territorial es (cut_com, snapshot_date). cut_com es nulo cuando metodo_comuna = sin_comuna."
+    },
+    {
+      "id": "obj.osm_direcciones_cambios_v1.comuna",
+      "desde": "geografia_social_cl_osm_direcciones_cambios_v1", "hacia": "geografia_social_cl_subdere_division_territorial_v1",
+      "columnas_desde": ["cut_com"], "columnas_hacia": ["cut_com"], "columnas_desde_hoy": ["cut_com"],
+      "issues": [], "vigencia": "snapshot_date del cambio frente a las particiones de division-territorial",
+      "advertencia": "Las tablas de cambios no traen dpa_snapshot_date: la partición de division-territorial que corresponde unir no se puede leer de la fila y falta documentarla.",
+      "nota": "cut_com existe en la tabla de cambios; el emparejamiento exacto con las particiones snapshot_date de division-territorial no está documentado."
+    },
+    {
+      "id": "obj.osm_direcciones_cambios_v1.base",
+      "desde": "geografia_social_cl_osm_direcciones_cambios_v1", "hacia": "geografia_social_cl_osm_direcciones_v1",
+      "columnas_desde": ["osm_type", "osm_id", "snapshot_date"], "columnas_hacia": ["osm_type", "osm_id", "snapshot_date"], "columnas_desde_hoy": ["osm_type", "osm_id", "snapshot_date"],
+      "issues": [], "vigencia": "snapshot_date",
+      "nota": "Cada fila de cambios apunta al elemento en la foto de snapshot_date (alta o modificación); los eliminados solo existen en snapshot_date_anterior."
+    },
+    {
+      "id": "obj.osm_edificios_cambios_v1.comuna",
+      "desde": "geografia_social_cl_osm_edificios_cambios_v1", "hacia": "geografia_social_cl_subdere_division_territorial_v1",
+      "columnas_desde": ["cut_com"], "columnas_hacia": ["cut_com"], "columnas_desde_hoy": ["cut_com"],
+      "issues": [], "vigencia": "snapshot_date del cambio frente a las particiones de division-territorial",
+      "advertencia": "Las tablas de cambios no traen dpa_snapshot_date: la partición de division-territorial que corresponde unir no se puede leer de la fila y falta documentarla.",
+      "nota": "cut_com existe en la tabla de cambios; el emparejamiento exacto con las particiones snapshot_date de division-territorial no está documentado."
+    },
+    {
+      "id": "obj.osm_edificios_cambios_v1.base",
+      "desde": "geografia_social_cl_osm_edificios_cambios_v1", "hacia": "geografia_social_cl_osm_edificios_v1",
+      "columnas_desde": ["osm_type", "osm_id", "snapshot_date"], "columnas_hacia": ["osm_type", "osm_id", "snapshot_date"], "columnas_desde_hoy": ["osm_type", "osm_id", "snapshot_date"],
+      "issues": [], "vigencia": "snapshot_date",
+      "nota": "Cada fila de cambios apunta al elemento en la foto de snapshot_date (alta o modificación); los eliminados solo existen en snapshot_date_anterior."
+    },
+    {
+      "id": "obj.osm_elementos_puntuales_cambios_v1.comuna",
+      "desde": "geografia_social_cl_osm_elementos_puntuales_cambios_v1", "hacia": "geografia_social_cl_subdere_division_territorial_v1",
+      "columnas_desde": ["cut_com"], "columnas_hacia": ["cut_com"], "columnas_desde_hoy": ["cut_com"],
+      "issues": [], "vigencia": "snapshot_date del cambio frente a las particiones de division-territorial",
+      "advertencia": "Las tablas de cambios no traen dpa_snapshot_date: la partición de division-territorial que corresponde unir no se puede leer de la fila y falta documentarla.",
+      "nota": "cut_com existe en la tabla de cambios; el emparejamiento exacto con las particiones snapshot_date de division-territorial no está documentado."
+    },
+    {
+      "id": "obj.osm_elementos_puntuales_cambios_v1.base",
+      "desde": "geografia_social_cl_osm_elementos_puntuales_cambios_v1", "hacia": "geografia_social_cl_osm_elementos_puntuales_v1",
+      "columnas_desde": ["osm_type", "osm_id", "snapshot_date"], "columnas_hacia": ["osm_type", "osm_id", "snapshot_date"], "columnas_desde_hoy": ["osm_type", "osm_id", "snapshot_date"],
+      "issues": [], "vigencia": "snapshot_date",
+      "nota": "Cada fila de cambios apunta al elemento en la foto de snapshot_date (alta o modificación); los eliminados solo existen en snapshot_date_anterior."
+    },
+    {
+      "id": "obj.osm_puntos_interes_cambios_v1.comuna",
+      "desde": "geografia_social_cl_osm_puntos_interes_cambios_v1", "hacia": "geografia_social_cl_subdere_division_territorial_v1",
+      "columnas_desde": ["cut_com"], "columnas_hacia": ["cut_com"], "columnas_desde_hoy": ["cut_com"],
+      "issues": [], "vigencia": "snapshot_date del cambio frente a las particiones de division-territorial",
+      "advertencia": "Las tablas de cambios no traen dpa_snapshot_date: la partición de division-territorial que corresponde unir no se puede leer de la fila y falta documentarla.",
+      "nota": "cut_com existe en la tabla de cambios; el emparejamiento exacto con las particiones snapshot_date de division-territorial no está documentado."
+    },
+    {
+      "id": "obj.osm_puntos_interes_cambios_v1.base",
+      "desde": "geografia_social_cl_osm_puntos_interes_cambios_v1", "hacia": "geografia_social_cl_osm_puntos_interes_v1",
+      "columnas_desde": ["osm_type", "osm_id", "snapshot_date"], "columnas_hacia": ["osm_type", "osm_id", "snapshot_date"], "columnas_desde_hoy": ["osm_type", "osm_id", "snapshot_date"],
+      "issues": [], "vigencia": "snapshot_date",
+      "nota": "Cada fila de cambios apunta al elemento en la foto de snapshot_date (alta o modificación); los eliminados solo existen en snapshot_date_anterior."
+    },
+    {
+      "id": "obj.osm_red_electrica_cambios_v1.comuna",
+      "desde": "geografia_social_cl_osm_red_electrica_cambios_v1", "hacia": "geografia_social_cl_subdere_division_territorial_v1",
+      "columnas_desde": ["cut_com"], "columnas_hacia": ["cut_com"], "columnas_desde_hoy": ["cut_com"],
+      "issues": [], "vigencia": "snapshot_date del cambio frente a las particiones de division-territorial",
+      "advertencia": "Las tablas de cambios no traen dpa_snapshot_date: la partición de division-territorial que corresponde unir no se puede leer de la fila y falta documentarla.",
+      "nota": "cut_com existe en la tabla de cambios; el emparejamiento exacto con las particiones snapshot_date de division-territorial no está documentado."
+    },
+    {
+      "id": "obj.osm_red_electrica_cambios_v1.base",
+      "desde": "geografia_social_cl_osm_red_electrica_cambios_v1", "hacia": "geografia_social_cl_osm_red_electrica_v1",
+      "columnas_desde": ["osm_type", "osm_id", "snapshot_date"], "columnas_hacia": ["osm_type", "osm_id", "snapshot_date"], "columnas_desde_hoy": ["osm_type", "osm_id", "snapshot_date"],
+      "issues": [], "vigencia": "snapshot_date",
+      "nota": "Cada fila de cambios apunta al elemento en la foto de snapshot_date (alta o modificación); los eliminados solo existen en snapshot_date_anterior."
+    },
+    {
+      "id": "obj.osm_areas_protegidas_cambios_v1.comuna",
+      "desde": "medio_fisico_cl_osm_areas_protegidas_cambios_v1", "hacia": "geografia_social_cl_subdere_division_territorial_v1",
+      "columnas_desde": ["cut_com"], "columnas_hacia": ["cut_com"], "columnas_desde_hoy": ["cut_com"],
+      "issues": [], "vigencia": "snapshot_date del cambio frente a las particiones de division-territorial",
+      "advertencia": "Las tablas de cambios no traen dpa_snapshot_date: la partición de division-territorial que corresponde unir no se puede leer de la fila y falta documentarla.",
+      "nota": "cut_com existe en la tabla de cambios; el emparejamiento exacto con las particiones snapshot_date de division-territorial no está documentado."
+    },
+    {
+      "id": "obj.osm_areas_protegidas_cambios_v1.base",
+      "desde": "medio_fisico_cl_osm_areas_protegidas_cambios_v1", "hacia": "medio_fisico_cl_osm_areas_protegidas_v1",
+      "columnas_desde": ["osm_type", "osm_id", "snapshot_date"], "columnas_hacia": ["osm_type", "osm_id", "snapshot_date"], "columnas_desde_hoy": ["osm_type", "osm_id", "snapshot_date"],
+      "issues": [], "vigencia": "snapshot_date",
+      "nota": "Cada fila de cambios apunta al elemento en la foto de snapshot_date (alta o modificación); los eliminados solo existen en snapshot_date_anterior."
+    },
+    {
+      "id": "obj.osm_cobertura_natural_cambios_v1.comuna",
+      "desde": "medio_fisico_cl_osm_cobertura_natural_cambios_v1", "hacia": "geografia_social_cl_subdere_division_territorial_v1",
+      "columnas_desde": ["cut_com"], "columnas_hacia": ["cut_com"], "columnas_desde_hoy": ["cut_com"],
+      "issues": [], "vigencia": "snapshot_date del cambio frente a las particiones de division-territorial",
+      "advertencia": "Las tablas de cambios no traen dpa_snapshot_date: la partición de division-territorial que corresponde unir no se puede leer de la fila y falta documentarla.",
+      "nota": "cut_com existe en la tabla de cambios; el emparejamiento exacto con las particiones snapshot_date de division-territorial no está documentado."
+    },
+    {
+      "id": "obj.osm_cobertura_natural_cambios_v1.base",
+      "desde": "medio_fisico_cl_osm_cobertura_natural_cambios_v1", "hacia": "medio_fisico_cl_osm_cobertura_natural_v1",
+      "columnas_desde": ["osm_type", "osm_id", "snapshot_date"], "columnas_hacia": ["osm_type", "osm_id", "snapshot_date"], "columnas_desde_hoy": ["osm_type", "osm_id", "snapshot_date"],
+      "issues": [], "vigencia": "snapshot_date",
+      "nota": "Cada fila de cambios apunta al elemento en la foto de snapshot_date (alta o modificación); los eliminados solo existen en snapshot_date_anterior."
+    },
+    {
+      "id": "obj.osm_cursos_agua_cambios_v1.comuna",
+      "desde": "medio_fisico_cl_osm_cursos_agua_cambios_v1", "hacia": "geografia_social_cl_subdere_division_territorial_v1",
+      "columnas_desde": ["cut_com"], "columnas_hacia": ["cut_com"], "columnas_desde_hoy": ["cut_com"],
+      "issues": [], "vigencia": "snapshot_date del cambio frente a las particiones de division-territorial",
+      "advertencia": "Las tablas de cambios no traen dpa_snapshot_date: la partición de division-territorial que corresponde unir no se puede leer de la fila y falta documentarla.",
+      "nota": "cut_com existe en la tabla de cambios; el emparejamiento exacto con las particiones snapshot_date de division-territorial no está documentado."
+    },
+    {
+      "id": "obj.osm_cursos_agua_cambios_v1.base",
+      "desde": "medio_fisico_cl_osm_cursos_agua_cambios_v1", "hacia": "medio_fisico_cl_osm_cursos_agua_v1",
+      "columnas_desde": ["osm_type", "osm_id", "snapshot_date"], "columnas_hacia": ["osm_type", "osm_id", "snapshot_date"], "columnas_desde_hoy": ["osm_type", "osm_id", "snapshot_date"],
+      "issues": [], "vigencia": "snapshot_date",
+      "nota": "Cada fila de cambios apunta al elemento en la foto de snapshot_date (alta o modificación); los eliminados solo existen en snapshot_date_anterior."
+    },
+    {
+      "id": "obj.osm_uso_suelo_cambios_v1.comuna",
+      "desde": "medio_fisico_cl_osm_uso_suelo_cambios_v1", "hacia": "geografia_social_cl_subdere_division_territorial_v1",
+      "columnas_desde": ["cut_com"], "columnas_hacia": ["cut_com"], "columnas_desde_hoy": ["cut_com"],
+      "issues": [], "vigencia": "snapshot_date del cambio frente a las particiones de division-territorial",
+      "advertencia": "Las tablas de cambios no traen dpa_snapshot_date: la partición de division-territorial que corresponde unir no se puede leer de la fila y falta documentarla.",
+      "nota": "cut_com existe en la tabla de cambios; el emparejamiento exacto con las particiones snapshot_date de division-territorial no está documentado."
+    },
+    {
+      "id": "obj.osm_uso_suelo_cambios_v1.base",
+      "desde": "medio_fisico_cl_osm_uso_suelo_cambios_v1", "hacia": "medio_fisico_cl_osm_uso_suelo_v1",
+      "columnas_desde": ["osm_type", "osm_id", "snapshot_date"], "columnas_hacia": ["osm_type", "osm_id", "snapshot_date"], "columnas_desde_hoy": ["osm_type", "osm_id", "snapshot_date"],
+      "issues": [], "vigencia": "snapshot_date",
+      "nota": "Cada fila de cambios apunta al elemento en la foto de snapshot_date (alta o modificación); los eliminados solo existen en snapshot_date_anterior."
+    },
+    {
+      "id": "obj.osm_red_ferroviaria_cambios_v1.comuna",
+      "desde": "transporte_cl_osm_red_ferroviaria_cambios_v1", "hacia": "geografia_social_cl_subdere_division_territorial_v1",
+      "columnas_desde": ["cut_com"], "columnas_hacia": ["cut_com"], "columnas_desde_hoy": ["cut_com"],
+      "issues": [], "vigencia": "snapshot_date del cambio frente a las particiones de division-territorial",
+      "advertencia": "Las tablas de cambios no traen dpa_snapshot_date: la partición de division-territorial que corresponde unir no se puede leer de la fila y falta documentarla.",
+      "nota": "cut_com existe en la tabla de cambios; el emparejamiento exacto con las particiones snapshot_date de division-territorial no está documentado."
+    },
+    {
+      "id": "obj.osm_red_ferroviaria_cambios_v1.base",
+      "desde": "transporte_cl_osm_red_ferroviaria_cambios_v1", "hacia": "transporte_cl_osm_red_ferroviaria_v1",
+      "columnas_desde": ["osm_type", "osm_id", "snapshot_date"], "columnas_hacia": ["osm_type", "osm_id", "snapshot_date"], "columnas_desde_hoy": ["osm_type", "osm_id", "snapshot_date"],
+      "issues": [], "vigencia": "snapshot_date",
+      "nota": "Cada fila de cambios apunta al elemento en la foto de snapshot_date (alta o modificación); los eliminados solo existen en snapshot_date_anterior."
+    },
+    {
+      "id": "obj.osm_red_vial_cambios_v1.comuna",
+      "desde": "transporte_cl_osm_red_vial_cambios_v1", "hacia": "geografia_social_cl_subdere_division_territorial_v1",
+      "columnas_desde": ["cut_com"], "columnas_hacia": ["cut_com"], "columnas_desde_hoy": ["cut_com"],
+      "issues": [], "vigencia": "snapshot_date del cambio frente a las particiones de division-territorial",
+      "advertencia": "Las tablas de cambios no traen dpa_snapshot_date: la partición de division-territorial que corresponde unir no se puede leer de la fila y falta documentarla.",
+      "nota": "cut_com existe en la tabla de cambios; el emparejamiento exacto con las particiones snapshot_date de division-territorial no está documentado."
+    },
+    {
+      "id": "obj.osm_red_vial_cambios_v1.base",
+      "desde": "transporte_cl_osm_red_vial_cambios_v1", "hacia": "transporte_cl_osm_red_vial_v1",
+      "columnas_desde": ["osm_type", "osm_id", "snapshot_date"], "columnas_hacia": ["osm_type", "osm_id", "snapshot_date"], "columnas_desde_hoy": ["osm_type", "osm_id", "snapshot_date"],
+      "issues": [], "vigencia": "snapshot_date",
+      "nota": "Cada fila de cambios apunta al elemento en la foto de snapshot_date (alta o modificación); los eliminados solo existen en snapshot_date_anterior."
     }
   ]
 }
