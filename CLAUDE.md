@@ -75,10 +75,7 @@ Cada dataset vive en `notebooks/<categoria>/<fuente>/`. Al agregar un nuevo data
    páginas `legal/` son de sus responsables y no se tocan. Reutilizar los hechos verificados de esta guía, sin copiar
    cifras que ya da el catálogo. `npm run build` debe pasar antes de commitear; después de subir a `main` hay que
    correr a mano el workflow `Deploy` de ese repo para que el sitio cambie (detalle en el `CLAUDE.md` de ese repo).
-9. Lista completa y ordenada entre repositorios (scraper, especificación en `datopia-back`, despliegue, notebooks,
-   grafo, docs): [`NEW_DATASETS_INSTRUCTIONS.md`](https://github.com/Data-Observatory/do-scrapers/blob/main/NEW_DATASETS_INSTRUCTIONS.md)
-   en `do-scrapers` (rama `main`; repositorio privado de la organización). Este repositorio no duplica ese checklist.
-10. Verificar antes de commitear: `python scripts/build_index.py --check`, `python scripts/build_snippets.py --check` y
+9. Verificar antes de commitear: `python scripts/build_index.py --check`, `python scripts/build_snippets.py --check` y
     `python scripts/check_moved.py`; y correr el notebook completo.
 
 ### Enlaces antiguos (notebooks que se movieron)
