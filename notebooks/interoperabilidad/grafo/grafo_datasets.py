@@ -74,6 +74,8 @@ def construir(datamodel, objetivo):
     ds = {d["id"]: d for d in datamodel["datasets"]}
     grupos = {g["id"]: g for g in datamodel["dataset_groups"]}
     tabla_geo = objetivo["tabla_geografica"]
+    if tabla_geo not in ds:
+        raise ValueError(f"tabla_geografica '{tabla_geo}' no está en el catálogo: es el polígono de referencia del grafo")
 
     # --- ejemplos reales (notebooks que usan datasets del grafo): se validan contra el catálogo
     ejemplos = []
@@ -149,9 +151,15 @@ def construir(datamodel, objetivo):
             "nota": r.get("note"), "columnas_pendientes": [],
         })
 
-    # --- aristas tabulares objetivo
+    # --- aristas tabulares objetivo (se omiten las que citan datasets que el modelo aún no trae,
+    #     p. ej. los OSM mientras no estén en el modelo público)
+    omitidas = [r["id"] for r in objetivo["relaciones"] if r["desde"] not in ds or r["hacia"] not in ds]
+    if omitidas:
+        print(f"grafo_datasets: {len(omitidas)} relaciones objetivo omitidas: sus datasets no están en el modelo")
     for r in objetivo["relaciones"]:
         a, b = r["desde"], r["hacia"]
+        if r["id"] in omitidas:
+            continue
         cols_hoy_d = r.get("columnas_desde_hoy", r["columnas_desde"])
         pend = [c for c in r["columnas_desde"] if c not in {x["name"] for x in ds[a]["columns"]}]
         pend += [c for c in r["columnas_hacia"] if c not in {x["name"] for x in ds[b]["columns"]} and b != tabla_geo]
@@ -189,7 +197,9 @@ def construir(datamodel, objetivo):
             })
         return out
 
-    poligono_hoy = next((i for i, t in geom_hoy.items() if _clase(t) == "poligono"), None)
+    # Polígono de referencia: siempre `tabla_geografica` (nunca "el primer polígono del modelo": el orden de los
+    # datasets cambia al sumar datasets, y otros datasets con polígonos, como las capas OSM, pasarían a ser el destino).
+    poligono_hoy = tabla_geo if _clase(geom_hoy.get(tabla_geo)) == "poligono" else None
     poligono_obj = tabla_geo
     esp = []
     if poligono_hoy:

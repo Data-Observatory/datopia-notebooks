@@ -488,6 +488,23 @@ reacomoda el resto; botones Animación y Reorganizar) y vista Tabla como equival
   que usan datasets del grafo (hoy `aire-salud`); `construir()` valida que cada id exista y la tarjeta muestra
   "Ejemplo real".
 
+- **Polígono de referencia**: el destino de toda arista espacial "hoy" y "objetivo" es `tabla_geografica` de
+  `relaciones-objetivo.json` (`division-territorial` de SUBDERE), nunca "el primer dataset con polígonos del modelo"
+  (con las capas OSM en el modelo el primero sería otra tabla). Si `tabla_geografica` no está en el modelo,
+  `construir()` falla con un mensaje claro; si está pero aún no declara geometría de polígono, no hay capa espacial "hoy".
+- **Relaciones de datasets que el modelo no trae**: `construir()` omite las relaciones objetivo cuyos datasets no
+  están en el modelo y lo avisa en una línea. Así `grafo-datopia.html` sigue siendo reproducible, byte a byte, desde
+  el modelo público mientras los datasets OSM no estén publicados (sin nodos fantasma).
+- **Relaciones OSM (33, adoptadas por el dueño 2026-12-07)**: se derivaron de los specs en `datopia-back` (11 capas
+  de fotos -> `division-territorial` por `cut_com` con `dpa_snapshot_date` frente a `snapshot_date`; 11 `-cambios` ->
+  `division-territorial` por `cut_com`; 11 `-cambios` -> su capa base por `(osm_type, osm_id, snapshot_date)`). Desde
+  la promoción a producción (2026-12-08) el modelo público declara las 11 de las capas de fotos, así que salieron de
+  `relaciones-objetivo.json`; quedan ahí las 22 de `-cambios`. Las de `-cambios` -> `division-territorial` llevan
+  advertencia: esas tablas no traen `dpa_snapshot_date`, así que la partición a unir no está documentada.
+  Quitar cada relación de `relaciones-objetivo.json` cuando el modelo público la declare.
+
+- Al 2026-12-08: 58 datasets (22 OSM) y 890 aristas (46 tabulares "hoy", 34 objetivo); toda arista espacial apunta a
+  `division-territorial`.
 - Al 2026-12-03: 36 datasets y 87 aristas; geometría declarada en `division-territorial` (solo `v1`), SINCA
   `estaciones`, DEIS `establecimientos-salud`, GTFS `stops` y `shapes-lineas`, y las posiciones. La antigua
   `division-territorial` v2 se fusionó en `v1` y ya no es un nodo; DEIS `establecimientos-salud` e INE publican
