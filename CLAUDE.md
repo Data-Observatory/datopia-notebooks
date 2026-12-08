@@ -41,7 +41,7 @@ do-datopia-notebooks/
 │   │   └── osm/                ← OpenStreetMap de Chile (ODbL): cuatro notebooks (POI, edificios, infraestructura, territorio natural)
 │   ├── interoperabilidad/        ← demo que une 4 fuentes (sin datos propios)
 │   │   ├── aire-salud/
-│   │   └── grafo/                ← grafo de conexiones entre datasets (visor HTML + módulo)
+│   │   └── grafo/                ← notebook del grafo de datasets (el grafo y su generador viven en datopia-docs)
 │   └── <categoria>/            ← nuevas categorías se agregan aquí
 │       └── <fuente>/
 │           └── demo.ipynb
@@ -61,12 +61,10 @@ Cada dataset vive en `notebooks/<categoria>/<fuente>/`. Al agregar un nuevo data
    `python scripts/build_index.py`; commitear `index.json` junto con el resto.
 6. Opcional, si el texto de `coverage` usa cifras reales: agregar una función en
    `scripts/compute_stats.py` y correr `python scripts/compute_stats.py <fuente>`.
-7. **Regenerar el grafo** (después de que el dataset esté en el modelo público
-   `https://datopia.dataobservatory.net/_meta/datamodel.json`): en `notebooks/interoperabilidad/grafo` correr el
-   snippet que regenera el visor (sección **interoperabilidad / grafo** más abajo),
-   **quitar de `relaciones-objetivo.json` lo que el modelo público ya declara** (geometría, columnas, relaciones),
-   agregar las relaciones que existen pero no están declaradas y, si hay un notebook real que une datasets, una
-   entrada en `ejemplos`; commitear `grafo-datopia.html` junto con el JSON. Nunca editar el HTML a mano.
+7. **Grafo de datasets**: ya no se hace en este repositorio. El grafo, su generador y `relaciones-objetivo.json` viven
+   en `datopia-docs` (`scripts/grafo/`, sección "Grafo de datasets" de su `CLAUDE.md`) desde el 2026-12-08; ahí, después
+   de que el dataset esté en el modelo público, se quita de `relaciones-objetivo.json` lo que el modelo ya declara y se
+   agregan las relaciones que faltan y, si hay un notebook real que une datasets, una entrada en `ejemplos`.
 8. **Documentación pública** (repo `datopia-docs`, rama `main`): una página del dataset en `es` y en `en`
    (`src/content/docs/<idioma>/datasets/<fuente>.md`, mismo nombre de archivo en ambos), registrarla en la pestaña
    *Datasets* de `astro.config.mjs` (grupo *Familias de datos*), sumar la fila en `datasets/index.md`, el notebook en
@@ -460,56 +458,17 @@ Trampas:
 
 ### interoperabilidad / grafo
 
-**No es un dataset propio**: visor HTML interactivo (`visor.html` plantilla + `grafo_datasets.py` módulo +
-`relaciones-objetivo.json` + `demo.ipynb`) de cómo se conectan los datasets. Lee el modelo público
-`https://datopia.dataobservatory.net/_meta/datamodel.json` (sin credenciales) y le suma las relaciones
-"objetivo" de `relaciones-objetivo.json`. `grafo-datopia.html` es el visor ya generado (autocontenido):
-**se regenera, nunca se edita a mano**:
+**No es un dataset propio**: notebook (`demo.ipynb` + `meta.json`) que recorre cómo se construye el grafo de conexiones
+entre datasets. **El grafo ya no vive aquí**: desde el 2026-12-08 el módulo `grafo_datasets.py`, la plantilla `visor.html`
+y `relaciones-objetivo.json` están en el repositorio `datopia-docs` (`scripts/grafo/`), que genera el visor desde el modelo
+público en cada publicación y lo sirve en `https://datopia.dataobservatory.net/docs/grafo/`. Las reglas de mantenimiento
+(entre ellas, **quitar de `relaciones-objetivo.json` lo que el modelo público ya declara**) están en la sección
+"Grafo de datasets" del `CLAUDE.md` de ese repositorio.
 
-```bash
-cd notebooks/interoperabilidad/grafo
-python - <<'PY'
-import json, grafo_datasets as gd
-grafo = gd.construir(gd.cargar_datamodel(), json.load(open("relaciones-objetivo.json", encoding="utf-8")))
-gd.escribir_html(grafo, "visor.html", "grafo-datopia.html")
-PY
-```
-
-Cuando el modelo público ya declara algo (geometría, columna, relación), **quitarlo de `relaciones-objetivo.json`**:
-ahí debe quedar solo lo que aún falta. Si el dataset ya trae la columna pero no declara la relación, dejar la
-relación y actualizar `columnas_desde_hoy` y la `nota`. El visor tiene simulación de fuerzas (arrastrar un nodo
-reacomoda el resto; botones Animación y Reorganizar) y vista Tabla como equivalente accesible.
-
-- Modo **Solo espacial** (botón; `#espacial=1`): atenúa los nodos sin geometría, fuerza las capas espaciales y
-  rotula el predicado en cada línea. La tarjeta de un nodo con geometría trae "Cruce espacial": con qué otros
-  datasets se cruza por ubicación (sin columna común), con un SQL de DuckDB por predicado. Los pares y predicados
-  se **derivan** de los tipos de geometría del catálogo (no son uniones declaradas).
-- `relaciones-objetivo.json` acepta `ejemplos` (`id`, `titulo`, `descripcion`, `notebook`, `datasets`): notebooks reales
-  que usan datasets del grafo (hoy `aire-salud`); `construir()` valida que cada id exista y la tarjeta muestra
-  "Ejemplo real".
-
-- **Polígono de referencia**: el destino de toda arista espacial "hoy" y "objetivo" es `tabla_geografica` de
-  `relaciones-objetivo.json` (`division-territorial` de SUBDERE), nunca "el primer dataset con polígonos del modelo"
-  (con las capas OSM en el modelo el primero sería otra tabla). Si `tabla_geografica` no está en el modelo,
-  `construir()` falla con un mensaje claro; si está pero aún no declara geometría de polígono, no hay capa espacial "hoy".
-- **Relaciones de datasets que el modelo no trae**: `construir()` omite las relaciones objetivo cuyos datasets no
-  están en el modelo y lo avisa en una línea. Así `grafo-datopia.html` sigue siendo reproducible, byte a byte, desde
-  el modelo público mientras los datasets OSM no estén publicados (sin nodos fantasma).
-- **Relaciones OSM (33, adoptadas por el dueño 2026-12-07)**: se derivaron de los specs en `datopia-back` (11 capas
-  de fotos -> `division-territorial` por `cut_com` con `dpa_snapshot_date` frente a `snapshot_date`; 11 `-cambios` ->
-  `division-territorial` por `cut_com`; 11 `-cambios` -> su capa base por `(osm_type, osm_id, snapshot_date)`). Desde
-  la promoción a producción (2026-12-08) el modelo público declara las 11 de las capas de fotos, así que salieron de
-  `relaciones-objetivo.json`; quedan ahí las 22 de `-cambios`. Las de `-cambios` -> `division-territorial` llevan
-  advertencia: esas tablas no traen `dpa_snapshot_date`, así que la partición a unir no está documentada.
-  Quitar cada relación de `relaciones-objetivo.json` cuando el modelo público la declare.
-
-- Al 2026-12-08: 58 datasets (22 OSM) y 890 aristas (46 tabulares "hoy", 34 objetivo); toda arista espacial apunta a
-  `division-territorial`.
-- Al 2026-12-03: 36 datasets y 87 aristas; geometría declarada en `division-territorial` (solo `v1`), SINCA
-  `estaciones`, DEIS `establecimientos-salud`, GTFS `stops` y `shapes-lineas`, y las posiciones. La antigua
-  `division-territorial` v2 se fusionó en `v1` y ya no es un nodo; DEIS `establecimientos-salud` e INE publican
-  `cut_com`/`nom_com` (ya no `cod_comuna`/`nombre_comuna`), así que `relaciones-objetivo.json` perdió esos supuestos.
-- Pendiente (#57): `sinca/estaciones` aún no publica `cut_com`/`cut_prov`/`cut_reg`.
+- El notebook descarga los tres archivos desde `https://datopia.dataobservatory.net/docs/grafo/fuente/` (copia que publica
+  el sitio) a una carpeta temporal; no hay copias en este repositorio.
+- `grafo-datopia.html` es solo un aviso de traslado (redirige al grafo publicado) para que los enlaces antiguos de
+  GitHub sigan llevando al grafo. No volver a poner el grafo aquí.
 
 ---
 
