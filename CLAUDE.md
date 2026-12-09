@@ -285,7 +285,8 @@ un subdirectorio de los hechos. Hermanos: `codigos-rem-prestaciones`, `codigos-r
 **`codigos-rem`** traduce los códigos por año: `cod_hoja`/`nombre_hoja` → `nombre_seccion` →
 `cod_prestacion`/`nombre_prestacion` → `cod_col_numerica`/`nombre_col_numerica`. Etiquetas con
 formato `dimensión| valor; dimensión| valor`. `cod_prestacion` va en minúscula en ambas tablas.
-Unir por (`year`, `cod_prestacion`, `cod_col_numerica`).
+Unir por (`year`, `tipo_serie`, `cod_prestacion`, `cod_col_numerica`): el mismo código puede existir en más de una
+serie y sin `tipo_serie` la unión duplica filas.
 
 - Buscar por texto en `codigos-rem` y bajar por la jerarquía hoja → sección → prestación → columna.
 - Filtrar siempre por `year` y `cod_prestacion`; `SET threads=128` acelera la lectura remota.
@@ -447,7 +448,8 @@ Trampas:
 - `ST_Intersects` sobre la geometría WKB de SINCA no calza; usar `ST_Point(e.lon, e.lat)` con `ST_Contains`.
 - Los nombres de comuna difieren entre fuentes: resolver nombre → CUT contra `division-territorial-censal`
   del INE (normalizando tildes/minúsculas), nunca hardcodear (`13109` es La Cisterna, no La Florida).
-- El REM publica con ~1 año de rezago: la ventana común aire × salud termina el año calendario anterior.
+- El REM publica con uno o dos meses de rezago (al 2026-12-09 llega hasta octubre de 2026); la demo usa años calendario
+  completos.
 - Unir al diccionario DEIS sin incluir `cod_col_numerica` duplica cada hecho × decenas de columnas.
 - El nombre de un código REM puede cambiar entre años (`03020402`: «asma» en 2022, «exacerbación asma» desde 2023): agrupar
   por `cod_prestacion`, no por nombre (si no, la serie se parte). Inicio de 2022 con consultas respiratorias ~2× lo normal
