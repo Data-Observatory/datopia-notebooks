@@ -18,7 +18,7 @@
     "source": "DTPM (Directorio de Transporte Público Metropolitano) y RED Movilidad",
     "coverage": "Posiciones GPS: {fecha_inicio} → hoy (diario{huecos_es}); GTFS: desde 2014 (todos los feeds, el vigente se revisa a diario)",
     "coverage_fallback": "Posiciones GPS: desde sep 2025 (diario); GTFS: desde 2014 (todos los feeds, el vigente se revisa a diario)",
-    "description": "Transporte público de la Región Metropolitana en dos notebooks: las posiciones GPS de la flota de buses de RED Movilidad, con actualización diaria y geometría de puntos, y los horarios y recorridos de los feeds GTFS que publica el DTPM desde 2014 (15 tablas planas; paradas y trazados en GeoParquet, el resto en Parquet)."
+    "description": "Transporte público de la Región Metropolitana en dos notebooks: las posiciones GPS de la flota de buses de RED Movilidad, con actualización diaria y geometría de puntos, y los horarios y recorridos de los feeds GTFS que publica el DTPM desde 2014 (15 tablas: 6 particionadas por `year` y 9 planas; paradas y trazados en GeoParquet, el resto en Parquet)."
   },
   "en": {
     "name": "DTPM — Public transport, Santiago",
