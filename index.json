@@ -19,6 +19,25 @@
     }
   },
   {
+    "id": "deis-atenciones-urgencia",
+    "path": "notebooks/salud/deis-atenciones-urgencia/demo.ipynb",
+    "format": "Parquet",
+    "es": {
+      "name": "DEIS Atenciones de Urgencia",
+      "category": "Salud",
+      "source": "DEIS — Atenciones de Urgencia",
+      "coverage": "2008 → hoy (diario, red pública)",
+      "description": "Atenciones de urgencia diarias de la red pública de salud por establecimiento, causa y grupo de edad, con su diccionario de causas."
+    },
+    "en": {
+      "name": "DEIS Emergency-Care Visits",
+      "category": "Health",
+      "source": "DEIS — Emergency-Care Visits",
+      "coverage": "2008 → today (daily, public network)",
+      "description": "Daily emergency-care visits of Chile's public health network by facility, cause and age group, with its causes lookup."
+    }
+  },
+  {
     "id": "deis-defunciones",
     "path": "notebooks/salud/deis-defunciones/demo.ipynb",
     "format": "Parquet",
@@ -122,7 +141,7 @@
       "category": "Transporte",
       "source": "DTPM (Directorio de Transporte Público Metropolitano) y RED Movilidad",
       "coverage": "Posiciones GPS: 2025-09-09 → hoy (diario; sin datos 2026-07-07 a 2026-08-27); GTFS: desde 2014 (todos los feeds, el vigente se revisa a diario)",
-      "description": "Transporte público de la Región Metropolitana en dos notebooks: las posiciones GPS de la flota de buses de RED Movilidad, con actualización diaria y geometría de puntos, y los horarios y recorridos de los feeds GTFS que publica el DTPM desde 2014 (15 tablas planas; paradas y trazados en GeoParquet, el resto en Parquet)."
+      "description": "Transporte público de la Región Metropolitana en dos notebooks: las posiciones GPS de la flota de buses de RED Movilidad, con actualización diaria y geometría de puntos, y los horarios y recorridos de los feeds GTFS que publica el DTPM desde 2014 (15 tablas: 6 particionadas por `year` y 9 planas; paradas y trazados en GeoParquet, el resto en Parquet)."
     },
     "en": {
       "name": "DTPM — Public transport, Santiago",
@@ -191,6 +210,67 @@
       "coverage": "2017 and 2024 censuses (microdata by dwelling, household and person)",
       "description": "Microdata of the INE Population and Housing Censuses in wide and long format, with census geography and a questions dictionary."
     }
+  },
+  {
+    "id": "osm",
+    "path": "notebooks/geografia-social/osm/demo.ipynb",
+    "format": "GeoParquet",
+    "es": {
+      "name": "OpenStreetMap — Chile",
+      "category": "Geografía social",
+      "source": "OpenStreetMap (© colaboradores de OpenStreetMap, ODbL 1.0); extractos de Chile de Geofabrik",
+      "coverage": "Fotos anuales desde 2014-01-01 y mensuales desde 2026-09-01 (actualización mensual), más las tablas de cambios entre fotos",
+      "description": "OpenStreetMap de Chile en fotos fechadas (2014 → hoy) y las altas, bajas y modificaciones entre fotos consecutivas, en cuatro notebooks: puntos de interés, edificios y direcciones, calles, ferrocarriles y red eléctrica, y uso de suelo, cobertura natural, áreas protegidas y cursos de agua. GeoParquet con los códigos de comuna, provincia y región vigentes en cada fecha."
+    },
+    "en": {
+      "name": "OpenStreetMap — Chile",
+      "category": "Social geography",
+      "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0); Chile extracts by Geofabrik",
+      "coverage": "Yearly snapshots since 2014-01-01 and monthly since 2026-09-01 (updated monthly), plus the change tables between snapshots",
+      "description": "OpenStreetMap for Chile as dated snapshots (2014 → today) plus the additions, removals and modifications between consecutive snapshots, in four notebooks: points of interest, buildings and addresses, roads, railways and power grid, and land use, natural cover, protected areas and waterways. GeoParquet with the municipality, province and region codes in force on each date."
+    },
+    "notebooks": [
+      {
+        "file": "demo.ipynb",
+        "path": "notebooks/geografia-social/osm/demo.ipynb",
+        "es": {
+          "name": "Puntos de interés"
+        },
+        "en": {
+          "name": "Points of interest"
+        }
+      },
+      {
+        "file": "edificios-direcciones.ipynb",
+        "path": "notebooks/geografia-social/osm/edificios-direcciones.ipynb",
+        "es": {
+          "name": "Edificios y direcciones"
+        },
+        "en": {
+          "name": "Buildings and addresses"
+        }
+      },
+      {
+        "file": "infraestructura.ipynb",
+        "path": "notebooks/geografia-social/osm/infraestructura.ipynb",
+        "es": {
+          "name": "Calles, ferrocarriles y red eléctrica"
+        },
+        "en": {
+          "name": "Roads, railways and power grid"
+        }
+      },
+      {
+        "file": "territorio-natural.ipynb",
+        "path": "notebooks/geografia-social/osm/territorio-natural.ipynb",
+        "es": {
+          "name": "Uso de suelo, cobertura natural, áreas protegidas y cursos de agua"
+        },
+        "en": {
+          "name": "Land use, natural cover, protected areas and waterways"
+        }
+      }
+    ]
   },
   {
     "id": "sinca",

@@ -23,7 +23,7 @@ s3://do-datopia/categoria=salud/pais=cl/fuente=deis/
 
 El diccionario es un dataset hermano de los hechos (otro `tipo=`), no un subdirectorio de ellos.
 
-**Formato largo.** Una fila por (`year`, `mes`, `id_establecimiento`, `cod_prestacion`,
+**Formato largo.** Una fila por (`year`, `month`, `id_establecimiento`, `cod_prestacion`,
 `cod_col_numerica`) con su `cantidad`. Unifica las 5 series de origen (`tipo_serie`: `a`, `bs`,
 `bm`, `d`, `p`), que DEIS publica como CSV anchos (una columna `ColNN` por corte).
 
@@ -32,7 +32,7 @@ formulario REM: `cod_hoja`/`nombre_hoja` (el formulario) → `nombre_seccion` �
 `nombre_prestacion` (la fila) → `cod_col_numerica`/`nombre_col_numerica` (la columna: total, sexo,
 edad...). Las etiquetas usan el formato `dimensión| valor`, con varias dimensiones separadas por
 `;` (p. ej. `tipo de conteo| total; sexo| ambos sexos`).
-`cod_prestacion` va en minúscula en ambas tablas. Unir por (`year`, `cod_prestacion`, `cod_col_numerica`).
+`cod_prestacion` va en minúscula en ambas tablas. Unir por (`year`, `tipo_serie`, `cod_prestacion`, `cod_col_numerica`): el mismo código puede existir en más de una serie.
 
 **Flujo recomendado: buscar por texto, no por código.** `nombre_prestacion ILIKE '%...%'` en
 `codigos-rem` → elegir hoja y sección → listar columnas → revisar años disponibles → recién ahí leer

@@ -49,7 +49,7 @@ variables mide cada estación. PM2.5 es la más extendida (menos de la mitad de 
 gases específicos (p. ej. hidrocarburos NMHC/THCM/CH4, unidad ppm) solo se miden en unas pocas
 estaciones industriales (zona de Quintero-Puchuncaví, Región de Valparaíso).
 
-**Diccionario de variables incompleto.** `tipo=variables` cubre 23 de los 26 códigos que
+**Diccionario de variables incompleto.** `tipo=variables` cubre 81 de los 84 códigos que
 realmente aparecen en `tipo=estaciones-variables` (faltan `CORG`, `CTOT`, `TRSG` — sin
 nombre/unidad documentados; su significado no pudo confirmarse contra la fuente SINCA, así que
 se dejaron fuera deliberadamente en vez de adivinar).

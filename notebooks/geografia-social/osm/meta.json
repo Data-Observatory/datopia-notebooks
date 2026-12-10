@@ -1,0 +1,55 @@
+{
+  "format": "GeoParquet",
+  "notebooks": [
+    {
+      "file": "demo.ipynb",
+      "es": {
+        "name": "Puntos de interés"
+      },
+      "en": {
+        "name": "Points of interest"
+      }
+    },
+    {
+      "file": "edificios-direcciones.ipynb",
+      "es": {
+        "name": "Edificios y direcciones"
+      },
+      "en": {
+        "name": "Buildings and addresses"
+      }
+    },
+    {
+      "file": "infraestructura.ipynb",
+      "es": {
+        "name": "Calles, ferrocarriles y red eléctrica"
+      },
+      "en": {
+        "name": "Roads, railways and power grid"
+      }
+    },
+    {
+      "file": "territorio-natural.ipynb",
+      "es": {
+        "name": "Uso de suelo, cobertura natural, áreas protegidas y cursos de agua"
+      },
+      "en": {
+        "name": "Land use, natural cover, protected areas and waterways"
+      }
+    }
+  ],
+  "es": {
+    "name": "OpenStreetMap — Chile",
+    "category": "Geografía social",
+    "source": "OpenStreetMap (© colaboradores de OpenStreetMap, ODbL 1.0); extractos de Chile de Geofabrik",
+    "coverage": "Fotos anuales desde 2014-01-01 y mensuales desde 2026-09-01 (actualización mensual), más las tablas de cambios entre fotos",
+    "description": "OpenStreetMap de Chile en fotos fechadas (2014 → hoy) y las altas, bajas y modificaciones entre fotos consecutivas, en cuatro notebooks: puntos de interés, edificios y direcciones, calles, ferrocarriles y red eléctrica, y uso de suelo, cobertura natural, áreas protegidas y cursos de agua. GeoParquet con los códigos de comuna, provincia y región vigentes en cada fecha."
+  },
+  "en": {
+    "name": "OpenStreetMap — Chile",
+    "category": "Social geography",
+    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0); Chile extracts by Geofabrik",
+    "coverage": "Yearly snapshots since 2014-01-01 and monthly since 2026-09-01 (updated monthly), plus the change tables between snapshots",
+    "description": "OpenStreetMap for Chile as dated snapshots (2014 → today) plus the additions, removals and modifications between consecutive snapshots, in four notebooks: points of interest, buildings and addresses, roads, railways and power grid, and land use, natural cover, protected areas and waterways. GeoParquet with the municipality, province and region codes in force on each date."
+  }
+}
