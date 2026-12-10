@@ -42,7 +42,12 @@ s3://do-datopia/categoria=geografia-social/pais=cl/fuente=osm/
 
 **Comunas.** `cut_reg`, `cut_prov` y `cut_com` (texto con ceros) son los de la foto de `division-territorial`
 vigente en cada fecha (`dpa_snapshot_date`). Para traer nombres, unir por `cut_com` **y**
-`dpa_snapshot_date = snapshot_date` de `division-territorial`.
+`dpa_snapshot_date = snapshot_date` de `division-territorial`. Las tablas de cambios traen las mismas columnas
+(`cut_com` y `dpa_snapshot_date`) y se unen igual.
+
+**Medidas.** En líneas y polígonos, `length_m`, `area_m2` y `perimeter_m` se miden por elemento en su zona UTM (desde el
+2026-12-09; antes, una sola zona para todo el país, con sesgo de 1,4 a 9 %) y coinciden dentro de unos 0,2 % con las
+medidas geodésicas y de igual área (`length_geod_m`, `perimeter_geod_m`, `area_ea_m2`), que son las de referencia.
 
 **Cambios.** `puntos-interes-cambios` guarda la diferencia neta entre dos fotos (`alta`, `baja`,
 `modificacion`, con `motivo`, `tags_diff` y una marca heurística de re-mapeo en los puntos de interés; las demás capas no traen `motivo`, sino banderas de qué cambió). Los intervalos no son
