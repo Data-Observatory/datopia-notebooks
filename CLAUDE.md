@@ -427,7 +427,7 @@ Trampas:
 - `posible_remapeo` (en `puntos-interes-cambios`) es heurístico (pares baja/alta, mismo nombre, ≤ 25 m); `distancia_m` es
   entre puntos representativos.
 - DuckDB 2.x en Jupyter sin `ipywidgets` falla en `SET enable_progress_bar=false`: envolverlo en `try/except duckdb.Error`
-  (los tres notebooks nuevos lo hacen; `demo.ipynb` y otros aún no).
+  (los cuatro notebooks de OSM lo hacen; los demás notebooks aún no).
 - Los datos de OSM **no se fusionan con otros datasets**; los cruces viven en notebooks y lo derivado lleva el aviso ODbL.
 
 ### interoperabilidad / aire-salud
