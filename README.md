@@ -2,7 +2,7 @@
 
 [![Licencia](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)]()
-[![Datasets](https://img.shields.io/badge/datasets-7-green.svg)]()
+[![Datasets](https://img.shields.io/badge/datasets-9-green.svg)]()
 [![Actualización](https://img.shields.io/badge/actualización-diaria-brightgreen.svg)]()
 [![Región](https://img.shields.io/badge/AWS-us--west--2-orange.svg)]()
 
@@ -22,6 +22,10 @@ sin infraestructura propia. Compatible con Google Colab y entornos locales.
 | Medio físico | SINCA (calidad del aire) | 1971 → hoy (+200 estaciones) | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Data-Observatory/datopia-notebooks/blob/main/notebooks/medio-fisico/sinca/demo.ipynb) |
 | Salud | DEIS — Resumen Estadístico Mensual (REM) | 2009 → hoy (mensual, red pública) | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Data-Observatory/datopia-notebooks/blob/main/notebooks/salud/deis-rem/demo.ipynb) |
 | Salud | DEIS — Atenciones de Urgencia | 2008 → hoy (diario, red pública) | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Data-Observatory/datopia-notebooks/blob/main/notebooks/salud/deis-atenciones-urgencia/demo.ipynb) |
+| Salud | DEIS — Egresos Hospitalarios (microdatos) | 2001 → 2025 (anual, establecimientos públicos y privados) | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Data-Observatory/datopia-notebooks/blob/main/notebooks/salud/deis-egresos-hospitalarios/demo.ipynb) |
+| Salud | DEIS — Defunciones (microdatos, CIE-9 y CIE-10) | 1990 → hoy (oficiales hasta 2023, después preliminares semanales) | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Data-Observatory/datopia-notebooks/blob/main/notebooks/salud/deis-defunciones/demo.ipynb) |
+| Salud | DEIS — Defunciones Fetales (microdatos) | 2001 → 2023 (anual) | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Data-Observatory/datopia-notebooks/blob/main/notebooks/salud/deis-defunciones-fetales/demo.ipynb) |
+| Salud | DEIS — Nacimientos (microdatos) | 1992 → 2023 (anual) | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Data-Observatory/datopia-notebooks/blob/main/notebooks/salud/deis-nacimientos/demo.ipynb) |
 | Sociología | INE — Censos de Población y Vivienda | Censos 2017 y 2024 (microdatos por vivienda, hogar y persona) | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Data-Observatory/datopia-notebooks/blob/main/notebooks/sociologia/ine/demo.ipynb) |
 | Geografía social | SUBDERE — División Político Administrativa (límites comunales) | Fotos de 2000-05-08 a 2018-09-06 (346 comunas, 16 regiones) | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Data-Observatory/datopia-notebooks/blob/main/notebooks/geografia-social/subdere/demo.ipynb) |
 | Geografía social | OpenStreetMap — Chile: puntos de interés, edificios y direcciones, calles, ferrocarriles y red eléctrica, uso de suelo, cobertura natural, áreas protegidas y cursos de agua (© OpenStreetMap contributors, ODbL 1.0) | Fotos anuales desde 2014, mensuales desde 2026-09 (mensual), más los cambios entre fotos. Cuatro notebooks en la carpeta | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Data-Observatory/datopia-notebooks/blob/main/notebooks/geografia-social/osm/demo.ipynb) |

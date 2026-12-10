@@ -1,0 +1,19 @@
+{
+  "format": "Parquet",
+  "es": {
+    "name": "DEIS Defunciones",
+    "category": "Salud",
+    "source": "DEIS — Defunciones (estadísticas vitales)",
+    "coverage": "{anio_inicio} → hoy (oficiales hasta {anio_fin_oficial}, después preliminares semanales)",
+    "coverage_fallback": "Desde 1990 (oficiales y preliminares semanales)",
+    "description": "Microdatos de defunciones: una fila por fallecido, con causa básica y externa (CIE-9 hasta 1996, CIE-10 desde 1997), edad, sexo y comuna de residencia."
+  },
+  "en": {
+    "name": "DEIS Deaths",
+    "category": "Health",
+    "source": "DEIS — Deaths (vital statistics)",
+    "coverage": "{anio_inicio} → today (official up to {anio_fin_oficial}, weekly preliminary figures after)",
+    "coverage_fallback": "Since 1990 (official and weekly preliminary figures)",
+    "description": "Death microdata: one row per death, with underlying and external cause (ICD-9 up to 1996, ICD-10 from 1997), age, sex and commune of residence."
+  }
+}

@@ -38,6 +38,82 @@
     }
   },
   {
+    "id": "deis-defunciones",
+    "path": "notebooks/salud/deis-defunciones/demo.ipynb",
+    "format": "Parquet",
+    "es": {
+      "name": "DEIS Defunciones",
+      "category": "Salud",
+      "source": "DEIS — Defunciones (estadísticas vitales)",
+      "coverage": "1990 → hoy (oficiales hasta 2023, después preliminares semanales)",
+      "description": "Microdatos de defunciones: una fila por fallecido, con causa básica y externa (CIE-9 hasta 1996, CIE-10 desde 1997), edad, sexo y comuna de residencia."
+    },
+    "en": {
+      "name": "DEIS Deaths",
+      "category": "Health",
+      "source": "DEIS — Deaths (vital statistics)",
+      "coverage": "1990 → today (official up to 2023, weekly preliminary figures after)",
+      "description": "Death microdata: one row per death, with underlying and external cause (ICD-9 up to 1996, ICD-10 from 1997), age, sex and commune of residence."
+    }
+  },
+  {
+    "id": "deis-defunciones-fetales",
+    "path": "notebooks/salud/deis-defunciones-fetales/demo.ipynb",
+    "format": "Parquet",
+    "es": {
+      "name": "DEIS Defunciones Fetales",
+      "category": "Salud",
+      "source": "DEIS — Defunciones Fetales (estadísticas vitales)",
+      "coverage": "2001 → 2023 (anual)",
+      "description": "Microdatos de defunciones fetales: una fila por muerte fetal, con causa CIE-10, semanas de gestación, peso, edad y región de la madre."
+    },
+    "en": {
+      "name": "DEIS Fetal Deaths",
+      "category": "Health",
+      "source": "DEIS — Fetal Deaths (vital statistics)",
+      "coverage": "2001 → 2023 (yearly)",
+      "description": "Fetal death microdata: one row per fetal death, with ICD-10 cause, weeks of gestation, weight, and the mother's age and region."
+    }
+  },
+  {
+    "id": "deis-egresos-hospitalarios",
+    "path": "notebooks/salud/deis-egresos-hospitalarios/demo.ipynb",
+    "format": "Parquet",
+    "es": {
+      "name": "DEIS Egresos Hospitalarios",
+      "category": "Salud",
+      "source": "DEIS — Egresos Hospitalarios",
+      "coverage": "2001 → 2025 (anual, establecimientos públicos y privados)",
+      "description": "Microdatos de egresos hospitalarios: una fila por paciente dado de alta, con diagnóstico CIE-10, días de estada, previsión y comuna de residencia."
+    },
+    "en": {
+      "name": "DEIS Hospital Discharges",
+      "category": "Health",
+      "source": "DEIS — Hospital Discharges",
+      "coverage": "2001 → 2025 (yearly, public and private facilities)",
+      "description": "Hospital discharge microdata: one row per discharged patient, with ICD-10 diagnosis, length of stay, health insurance and commune of residence."
+    }
+  },
+  {
+    "id": "deis-nacimientos",
+    "path": "notebooks/salud/deis-nacimientos/demo.ipynb",
+    "format": "Parquet",
+    "es": {
+      "name": "DEIS Nacimientos",
+      "category": "Salud",
+      "source": "DEIS — Nacimientos (estadísticas vitales)",
+      "coverage": "1992 → 2023 (anual)",
+      "description": "Microdatos de nacidos vivos: una fila por nacimiento, con peso, gestación, región y datos de la madre y del padre, incluida su ocupación (CIUO-88)."
+    },
+    "en": {
+      "name": "DEIS Live Births",
+      "category": "Health",
+      "source": "DEIS — Live Births (vital statistics)",
+      "coverage": "1992 → 2023 (yearly)",
+      "description": "Live birth microdata: one row per birth, with weight, gestation, region and data on the mother and father, including their occupation (ISCO-88)."
+    }
+  },
+  {
     "id": "deis-rem",
     "path": "notebooks/salud/deis-rem/demo.ipynb",
     "format": "Parquet",
