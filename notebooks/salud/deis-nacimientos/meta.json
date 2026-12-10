@@ -1,0 +1,19 @@
+{
+  "format": "Parquet",
+  "es": {
+    "name": "DEIS Nacimientos",
+    "category": "Salud",
+    "source": "DEIS — Nacimientos (estadísticas vitales)",
+    "coverage": "{anio_inicio} → {anio_fin} (anual)",
+    "coverage_fallback": "Desde 1992 (anual)",
+    "description": "Microdatos de nacidos vivos: una fila por nacimiento, con peso, gestación, región y datos de la madre y del padre, incluida su ocupación (CIUO-88)."
+  },
+  "en": {
+    "name": "DEIS Live Births",
+    "category": "Health",
+    "source": "DEIS — Live Births (vital statistics)",
+    "coverage": "{anio_inicio} → {anio_fin} (yearly)",
+    "coverage_fallback": "Since 1992 (yearly)",
+    "description": "Live birth microdata: one row per birth, with weight, gestation, region and data on the mother and father, including their occupation (ISCO-88)."
+  }
+}
