@@ -1,0 +1,19 @@
+{
+  "format": "Parquet",
+  "es": {
+    "name": "DEIS Defunciones Fetales",
+    "category": "Salud",
+    "source": "DEIS — Defunciones Fetales (estadísticas vitales)",
+    "coverage": "{anio_inicio} → {anio_fin} (anual)",
+    "coverage_fallback": "Desde 2001 (anual)",
+    "description": "Microdatos de defunciones fetales: una fila por muerte fetal, con causa CIE-10, semanas de gestación, peso, edad y región de la madre."
+  },
+  "en": {
+    "name": "DEIS Fetal Deaths",
+    "category": "Health",
+    "source": "DEIS — Fetal Deaths (vital statistics)",
+    "coverage": "{anio_inicio} → {anio_fin} (yearly)",
+    "coverage_fallback": "Since 2001 (yearly)",
+    "description": "Fetal death microdata: one row per fetal death, with ICD-10 cause, weeks of gestation, weight, and the mother's age and region."
+  }
+}
