@@ -1,0 +1,19 @@
+{
+  "format": "Parquet",
+  "es": {
+    "name": "DEIS Egresos Hospitalarios",
+    "category": "Salud",
+    "source": "DEIS — Egresos Hospitalarios",
+    "coverage": "{anio_inicio} → {anio_fin} (anual, establecimientos públicos y privados)",
+    "coverage_fallback": "Desde 2001 (anual, establecimientos públicos y privados)",
+    "description": "Microdatos de egresos hospitalarios: una fila por paciente dado de alta, con diagnóstico CIE-10, días de estada, previsión y comuna de residencia."
+  },
+  "en": {
+    "name": "DEIS Hospital Discharges",
+    "category": "Health",
+    "source": "DEIS — Hospital Discharges",
+    "coverage": "{anio_inicio} → {anio_fin} (yearly, public and private facilities)",
+    "coverage_fallback": "Since 2001 (yearly, public and private facilities)",
+    "description": "Hospital discharge microdata: one row per discharged patient, with ICD-10 diagnosis, length of stay, health insurance and commune of residence."
+  }
+}
