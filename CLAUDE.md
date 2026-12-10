@@ -211,16 +211,18 @@ GeoParquet 1.0.0 en su metadato `geo` (verificado el 2026-11-12); ver "GeoParque
 | `timestamp_insertion_utc` | timestamp | Inserción en base DTP (UTC). |
 | `plate` | string | Patente del bus, ej. `BJFP-93`. Sort key secundario. |
 | `way` | string | Sentido: `I`=Ida, `R`=Retorno, vacío=sin sentido. |
-| `bus_route_consle` | string | Ruta por consola del bus, ej. `T201 00I`. |
-| `bus_route_assigned` | string | Ruta en Sinoptic (autoritativa), ej. `T201 03I`. |
-| `operator_name` | string | Nombre de la concesionaria (empresa operadora), hermana de `operator_number`. |
+| `bus_route_consle` | string | Código interno de servicio del DTPM que declara la consola del bus, ej. `T201 00I`. |
+| `bus_route_assigned` | string | Código interno de servicio del DTPM asignado al bus, ej. `T201 03I`. |
+| `operator_name` | string | Código de ruta o servicio (no el nombre de una empresa), hermano de `operator_number`. |
 | `speed` | float | Velocidad instantánea (km/h). |
 | `direction` | int | Dirección cardinal 0–7: 0=N 1=NE 2=E 3=SE 4=S 5=SW 6=W 7=NW. |
-| `operator_number` | int | ID empresa operadora (1–15 zonas RED). |
+| `operator_number` | int | Identifica la concesión o unidad; lo fija la familia del código de servicio. |
 | `geometry` | binary | WKB Point EPSG:4326. Predicados espaciales solo vía DuckDB. |
 
 No existe columna `hour` — usar `EXTRACT(HOUR FROM timestamp_gps_utc)::INTEGER`.
-No hay columna con el código de servicio Sinoptic (ej. `T515`); solo `bus_route_consle`/`bus_route_assigned`.
+`bus_route_assigned` y `bus_route_consle` son códigos internos de servicio del DTPM: `T` + id del servicio + modificador opcional
++ variante de 2 dígitos + letra de sentido (`I` = `direction_id` 0 del GTFS, `R` = 1); `T<n>TS` = sin servicio asignado. Ninguna
+clave del GTFS une las posiciones con las rutas del GTFS.
 La clave de particiones en `dataset.json` puede aparecer como `partition_keys` o `partitioned_by` según
 el despliegue — al leer el catálogo, aceptar ambas: `meta.get("partitioned_by") or meta.get("partition_keys")`.
 
@@ -412,11 +414,15 @@ Trampas:
   unir con `division-territorial` (v1) por `cut_com` **y** `dpa_snapshot_date = snapshot_date` (con `hive_partitioning`,
   `snapshot_date` de la DPA llega como DATE: castear a texto). En líneas y polígonos, cada elemento se asigna **entero** a
   **una** comuna (no se recorta); `metodo_comuna` es `dentro`, `cercano` o `sin_comuna` (los parques marinos no tienen comuna).
+  Las 11 tablas `-cambios` traen también `cut_com` y `dpa_snapshot_date` (relación compuesta `comuna`: `cut_com`,
+  `dpa_snapshot_date` → `division-territorial` `cut_com`, `snapshot_date`); se unen igual que las fotos.
 - La clave es `(osm_type, osm_id)`; `tags` es JSON en texto (`tags->>'clave'`); `tags_diff` es
   `{"agregados", "eliminados", "modificados"}`.
-- Superficie y largo: usar `area_ea_m2` y `perimeter_geod_m` / `length_geod_m`, no `area_m2`, `perimeter_m` ni `length_m`
-  (sesgados).
-- Las tablas de cambios nuevas (todas menos `puntos-interes-cambios`) **no traen `motivo`** ni `dpa_snapshot_date`: traen
+- Superficie y largo: usar `area_ea_m2` y `perimeter_geod_m` / `length_geod_m` (referencia). Desde el 2026-12-09 `area_m2`,
+  `perimeter_m` y `length_m` se miden por elemento en su propia zona UTM y coinciden con ellas dentro de unos 0,2 % (antes,
+  una sola zona para todo el país, con sesgo de 1,4 a 9 %). El `area_m2` de `division-territorial` sigue con una sola zona UTM
+  y sigue sesgado.
+- Las tablas de cambios nuevas (todas menos `puntos-interes-cambios`) **no traen `motivo`**: traen
   `tipo_cambio`, las banderas `cambio_geometria` / `cambio_nombre` / `cambio_clase` / `cambio_tags`, `tags_diff` y las
   columnas `*_anterior`. Una carga masiva se reconoce por el mes de `osm_timestamp_utc` de las altas.
 - `cobertura-natural` mezcla clases de cobertura con accidentes geográficos de polígonos enormes (`bay`, `peninsula`,
