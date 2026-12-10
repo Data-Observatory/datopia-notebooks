@@ -32,7 +32,11 @@ do-datopia-notebooks/
 │   ├── medio-fisico/
 │   │   └── sinca/
 │   ├── salud/
-│   │   └── deis-rem/
+│   │   ├── deis-rem/
+│   │   ├── deis-egresos-hospitalarios/
+│   │   ├── deis-defunciones/
+│   │   ├── deis-defunciones-fetales/
+│   │   └── deis-nacimientos/
 │   ├── sociologia/
 │   │   └── ine/
 │   ├── geografia-social/
@@ -272,6 +276,31 @@ Unir por (`year`, `cod_prestacion`, `cod_col_numerica`).
 
 - Buscar por texto en `codigos-rem` y bajar por la jerarquía hoja → sección → prestación → columna.
 - Filtrar siempre por `year` y `cod_prestacion`; `SET threads=128` acelera la lectura remota.
+
+### salud / deis-egresos-hospitalarios, deis-defunciones, deis-defunciones-fetales, deis-nacimientos
+
+Microdatos DEIS en formato **ancho**, una fila por evento, **sin particiones** y **no deduplicados** (filas
+idénticas son eventos distintos: contar filas, nunca `DISTINCT`). Un archivo `part-<run_id>-NNNNN.parquet` por
+dataset más `manifest.json`; leer con el glob `part-*.parquet` y `hive_partitioning=false`. Aún sin
+`dataset.json` en S3 ni entrada en `_meta/datamodel.json` (verificado 2026-12-09): el esquema se lee del Parquet.
+
+| Dataset (`categoria=salud/pais=cl/fuente=deis/tipo=...` · `version=v1`) | Cobertura | Filas | Dimensiones |
+|---|---|---|---|
+| `egresos-hospitalarios` | 2001 → 2025 | ~40 M | `diagnosticos-cie10`, `division-territorial` (`cut_com`) |
+| `defunciones` | 1990 → hoy (oficial hasta 2023, preliminar después) | ~3,5 M | `diagnosticos-cie9` + `correspondencia-cie9-cie10` (1990-1996), `diagnosticos-cie10` (1997 →), `division-territorial` |
+| `defunciones-fetales` | 2001 → 2023 | ~44 mil | `diagnosticos-cie10`, `division-territorial` (`cut_reg`); tasa con `nacimientos` |
+| `nacimientos` | 1992 → 2023 | ~7,6 M | `ocupacion-ciuo88-deis`, `division-territorial` (`cut_reg`) |
+
+**Dimensiones:** `salud/cl/deis/diagnosticos-cie10`; `salud/cl/fonasa/diagnosticos-cie9` y
+`salud/cl/fonasa/correspondencia-cie9-cie10` (un par por fila, varios destinos para la mitad de los códigos);
+`sociologia/cl/deis/ocupacion-ciuo88-deis` (llave compuesta situación laboral + ocupación). Todas `version=v1`.
+Ningún dataset trae id de establecimiento (no se unen a `establecimientos-salud`).
+
+- CIE-10: el rango de capítulo trae variantes de edición (`c00-d48`/`c00-d49`); unificar por nombre.
+- CIE-9 (defunciones 1990-1996): 49 códigos de causa básica sin fila; unir por categoría (3 caracteres).
+- Ocupación: 60.793 madres y 697.965 padres con un par que el diccionario no define.
+- Problemas del dato: nacimientos 2007 (situación laboral) y 2014-2015 (nacionalidad de la madre);
+  defunciones fetales 2006 (`p95`); defunciones 2018 (diabetes).
 
 ### sociologia / ine
 

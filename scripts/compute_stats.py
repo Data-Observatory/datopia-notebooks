@@ -124,6 +124,49 @@ def stats_deis_rem(con, bucket):
     return {"anio_inicio": first_year, "anio_fin": last_year, "anios_con_datos": n_years}
 
 
+def stats_deis_egresos_hospitalarios(con, bucket):
+    base = f"s3://{bucket}/categoria=salud/pais=cl/fuente=deis/tipo=egresos-hospitalarios/version=v1"
+
+    # Años publicados: los lista el publisher en manifest.json (no lee el Parquet)
+    (years,) = con.execute(f"SELECT years FROM read_json('{base}/manifest.json')").fetchone()
+    years = sorted(int(y) for y in years)
+    return {"anio_inicio": years[0], "anio_fin": years[-1]}
+
+
+def stats_deis_nacimientos(con, bucket):
+    base = f"s3://{bucket}/categoria=salud/pais=cl/fuente=deis/tipo=nacimientos/version=v1"
+
+    # Rango de años: date_range de manifest.json
+    first_year, last_year = con.execute(f"""
+        SELECT date_range.min_year, date_range.max_year FROM read_json('{base}/manifest.json')
+    """).fetchone()
+    return {"anio_inicio": first_year, "anio_fin": last_year}
+
+
+def stats_deis_defunciones(con, bucket):
+    base = f"s3://{bucket}/categoria=salud/pais=cl/fuente=deis/tipo=defunciones/version=v1"
+
+    # Último año oficial y última fecha (cifras preliminares): manifest.json
+    first_date, last_date, last_official = con.execute(f"""
+        SELECT first_date::VARCHAR, last_date::VARCHAR, sources.oficiales.last_year
+        FROM read_json('{base}/manifest.json')
+    """).fetchone()
+    return {
+        "anio_inicio": int(first_date[:4]),
+        "anio_fin_oficial": int(last_official),
+        "fecha_fin": last_date[:10],
+    }
+
+
+def stats_deis_defunciones_fetales(con, bucket):
+    base = f"s3://{bucket}/categoria=salud/pais=cl/fuente=deis/tipo=defunciones-fetales/version=v1"
+
+    first_year, last_year = con.execute(f"""
+        SELECT date_range.min_year, date_range.max_year FROM read_json('{base}/manifest.json')
+    """).fetchone()
+    return {"anio_inicio": first_year, "anio_fin": last_year}
+
+
 def stats_ine(con, bucket):
     base = (
         f"s3://{bucket}/categoria=sociologia/pais=cl/fuente=ine"
@@ -207,6 +250,10 @@ def stats_dtpm_posiciones(con, bucket):
 DATASETS = {
     "sinca": ("notebooks/medio-fisico/sinca", stats_sinca),
     "deis-rem": ("notebooks/salud/deis-rem", stats_deis_rem),
+    "deis-egresos-hospitalarios": ("notebooks/salud/deis-egresos-hospitalarios", stats_deis_egresos_hospitalarios),
+    "deis-nacimientos": ("notebooks/salud/deis-nacimientos", stats_deis_nacimientos),
+    "deis-defunciones": ("notebooks/salud/deis-defunciones", stats_deis_defunciones),
+    "deis-defunciones-fetales": ("notebooks/salud/deis-defunciones-fetales", stats_deis_defunciones_fetales),
     "dtpm": ("notebooks/transporte/dtpm", stats_dtpm_posiciones),
     "ine": ("notebooks/sociologia/ine", stats_ine),
 }
