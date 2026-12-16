@@ -4,8 +4,8 @@ Datos del sistema de transporte público de la Región Metropolitana (Chile) pro
 Transporte Público Metropolitano), en dos notebooks: las posiciones GPS de la flota de buses de RED Movilidad
 (`posiciones.ipynb`) y los horarios y recorridos GTFS (`demo.ipynb`).
 
-> Las posiciones GPS se publican hoy bajo `fuente=red-movilidad` en S3 (`tipo=posicion-diaria`) y se moverán a
-> `fuente=dtpm` más adelante; el GTFS ya vive en `fuente=dtpm`.
+> Las posiciones GPS (`tipo=posicion-diaria`) y el GTFS viven bajo `fuente=dtpm` en S3 (las posiciones estaban antes
+> en `fuente=red-movilidad`).
 
 ## Posiciones GPS diarias (RED Movilidad) — `posiciones.ipynb`
 

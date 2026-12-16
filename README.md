@@ -82,7 +82,7 @@ Google Colab / Jupyter local
         ▼
   Amazon S3  (us-west-2)
   └── s3://do-datopia/
-      └── categoria=transporte/pais=cl/fuente=red-movilidad/...
+      └── categoria=transporte/pais=cl/fuente=dtpm/...
               └── year=YYYY/month=MM/day=DD/part-N.parquet
 ```
 
