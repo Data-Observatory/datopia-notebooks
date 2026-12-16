@@ -169,7 +169,7 @@ cada archivo está en su metadato `geo` (clave `version`; en DuckDB: `parquet_kv
 - **1.1 es el valor por defecto de los datasets nuevos** (p. ej. las paradas y los trazados del GTFS del DTPM,
   verificado el 2026-11-12). **2.0 solo lo usa hoy `division-territorial`** (`geografia-social`, publicada solo como
   `version=v1`: la antigua `v2` se fusionó en ella; sus nueve fotos declaran 2.0.0, verificado el 2026-12-03). Los datos
-  de las posiciones (`fuente=red-movilidad`) declaran 1.0.0 (verificado en los 377 archivos diarios).
+  de las posiciones (`fuente=dtpm`) declaran 1.0.0 (verificado en los 377 archivos diarios).
 - Un mismo árbol puede mezclar 1.x y 2.0: se lee sin problema.
 - **Lectores que abren 2.0:** pyarrow ≥ 20, geopandas ≥ 1.1, GDAL 3.11+ y DuckDB ≥ 1.4. **No lo abren Polars
   (≤ 2.1.0) ni pyarrow ≤ 19**; DuckDB 1.3 sin `spatial` lee la geometría de un archivo 2.0 como BLOB, y con
@@ -193,12 +193,12 @@ notebooks en el campo opcional `notebooks`.
 
 #### Posiciones GPS diarias (RED Movilidad) — notebook `posiciones.ipynb`
 
-Notebook: `notebooks/transporte/dtpm/posiciones.ipynb`. Las posiciones pasarán a `fuente=dtpm` más adelante; **hoy en S3
-siguen bajo `fuente=red-movilidad`** (no cambiar la ruta de abajo hasta que los datos se muevan).
+Notebook: `notebooks/transporte/dtpm/posiciones.ipynb`. Las posiciones viven en `fuente=dtpm` (antes `fuente=dtpm`; el id del dataset
+pasó a `transporte_cl_dtpm_posicion_diaria_v1`).
 
 **Ruta S3:**
 ```
-s3://do-datopia/categoria=transporte/pais=cl/fuente=red-movilidad/tipo=posicion-diaria/version=v1/
+s3://do-datopia/categoria=transporte/pais=cl/fuente=dtpm/tipo=posicion-diaria/version=v1/
 ```
 
 **Particiones:** `year=YYYY/month=MM/day=DD/part-N.parquet`
@@ -268,7 +268,7 @@ cada tabla (y una columna de cada lado en el SELECT) para que el plan del MCP cu
 - `gtfs-transfers` une tres esquemas de columnas (solo 2024-10 a 2026-02) y no tiene clave primaria.
 - Datos tal como se publicaron: `GTFS_20200926` tiene `stop_times` con 3 887 filas que apuntan a 136 paradas
   inexistentes; `GTFS_20180922` repite la parada `PG1142`; `GTFS_20241109` tiene una parada sin `stop_id`.
-- Las posiciones GPS (`fuente=red-movilidad`) se particionan por día UTC; para cruzarlas con `fecha_servicio` convertir antes
+- Las posiciones GPS (`fuente=dtpm`) se particionan por día UTC; para cruzarlas con `fecha_servicio` convertir antes
   a hora de Santiago.
 
 ### salud / deis-rem

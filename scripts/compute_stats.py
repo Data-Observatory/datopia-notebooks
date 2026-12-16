@@ -226,7 +226,7 @@ def format_gaps(ranges, template_one_day, template_range, template_many):
 
 def stats_dtpm_posiciones(con, bucket):
     base = (
-        f"s3://{bucket}/categoria=transporte/pais=cl/fuente=red-movilidad"
+        f"s3://{bucket}/categoria=transporte/pais=cl/fuente=dtpm"
         "/tipo=posicion-diaria/version=v1"
     )
 
