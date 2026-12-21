@@ -273,6 +273,25 @@
     ]
   },
   {
+    "id": "sii",
+    "path": "notebooks/geografia-social/sii/demo.ipynb",
+    "format": "GeoParquet",
+    "es": {
+      "name": "SII — Catastro de bienes raíces",
+      "category": "Geografía social",
+      "source": "Servicio de Impuestos Internos (SII) — Cartografía Digital y registro de roles (detalle catastral)",
+      "coverage": "Predios, puntos de rol y áreas homogéneas del semestre vigente y registro oficial de roles desde 2018-01-01, por semestre (actualización semestral)",
+      "description": "Predios (polígonos), puntos de rol, áreas homogéneas con su valor unitario de suelo y el registro semestral de roles (avalúo fiscal, destino, contribuciones) del SII, más la equivalencia entre el código de comuna del SII y el CUT. GeoParquet y Parquet, con los códigos de comuna vigentes en cada fecha."
+    },
+    "en": {
+      "name": "SII — Real estate cadastre",
+      "category": "Social geography",
+      "source": "Servicio de Impuestos Internos (SII) — Cartografía Digital and the register of roles (detalle catastral)",
+      "coverage": "Parcels, role points and homogeneous areas of the current semester and the official register of roles since 2018-01-01, per semester (updated every semester)",
+      "description": "Parcels (polygons), role points, homogeneous areas with their unit land value and the semester register of roles (fiscal appraisal, destination, taxes) of the SII, plus the crosswalk between the SII comuna code and the CUT. GeoParquet and Parquet, with the comuna codes in force on each date."
+    }
+  },
+  {
     "id": "sinca",
     "path": "notebooks/medio-fisico/sinca/demo.ipynb",
     "format": "Parquet",
