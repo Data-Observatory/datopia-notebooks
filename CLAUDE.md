@@ -42,7 +42,8 @@ do-datopia-notebooks/
 │   │   └── ine/
 │   ├── geografia-social/
 │   │   ├── subdere/
-│   │   └── osm/                ← OpenStreetMap de Chile (ODbL): cuatro notebooks (POI, edificios, infraestructura, territorio natural)
+│   │   ├── osm/                ← OpenStreetMap de Chile (ODbL): cuatro notebooks (POI, edificios, infraestructura, territorio natural)
+│   │   └── sii/                ← catastro del SII: predios, puntos de rol, áreas homogéneas, registro de roles y equivalencia comuna SII → CUT
 │   ├── interoperabilidad/        ← demo que une 4 fuentes (sin datos propios)
 │   │   ├── aire-salud/
 │   │   └── grafo/                ← notebook del grafo de datasets (el grafo y su generador viven en datopia-docs)
@@ -464,6 +465,52 @@ Trampas:
 - DuckDB 2.x en Jupyter sin `ipywidgets` falla en `SET enable_progress_bar=false`: envolverlo en `try/except duckdb.Error`
   (los cuatro notebooks de OSM lo hacen; los demás notebooks aún no).
 - Los datos de OSM **no se fusionan con otros datasets**; los cruces viven en notebooks y lo derivado lleva el aviso ODbL.
+
+### geografia-social / sii
+
+Catastro de bienes raíces del Servicio de Impuestos Internos. Notebook `notebooks/geografia-social/sii/demo.ipynb` (una carpeta, un
+notebook; `format` = `GeoParquet`). Cinco tablas, todas `version=v1`:
+
+**Ruta S3:** `s3://do-datopia/categoria=geografia-social/pais=cl/fuente=sii/tipo=<tipo>/version=v1/`
+
+| `tipo=` | Geometría | Partición (solo en la ruta) | Escala orientativa |
+|---|---|---|---|
+| `predios` | MultiPolígono (GeoParquet 1.1) | `snapshot_date=YYYY-MM-DD` | ~6 M filas por semestre, ~850 MB, 5 partes |
+| `roles-puntos` | Punto (GeoParquet 1.1) | `snapshot_date=` | ~9,4 M filas por semestre, ~230 MB, 4 partes |
+| `areas-homogeneas` | MultiPolígono (GeoParquet 1.1) | `sni=2022` o `sni=2025_SNE` (versión del sistema, no una fecha) | ~38 mil polígonos en total, ~130 MB |
+| `roles-historicos` | ninguna (Parquet) | `snapshot_date=` (18 semestres, 2018-01-01 → 2026-07-01) | ~157 M filas en total, ~9,7 M y ~108 MB por semestre |
+| `comunas-sii` | ninguna (estática, un archivo) | ninguna | 694 filas (347 comunas del SII × 2 fotos de `division-territorial`) |
+
+**Particiones:** `snapshot_date` es la **fecha de vigencia del semestre** (`2026_2` = `2026-07-01`; `AAAA-01-01` el semestre 1, `AAAA-07-01` el 2), no la de
+publicación; `snapshot_date` y `sni` están solo en la ruta (leer con `hive_partitioning=true`). Archivos `part-<run_id>-NNNNN.parquet`; leer las rutas de
+`manifest.json` (`parts[].file`, con `snapshot_date`, `periodo` y, en el registro, `dpa_snapshot_date`).
+**Cobertura:** la cartografía (`predios`, `roles-puntos`, `areas-homogeneas`) publica el semestre vigente (una foto se publica solo cuando las 347 comunas están en él); el
+registro (`roles-historicos`) tiene los 18 semestres desde `2018-01-01`. Actualización semestral.
+**Orden:** `predios` y `roles-puntos` van ordenados por comuna (código del SII) y por curva de Hilbert dentro de ella, en bloques de 75 000 filas: un filtro por
+`comuna_sii` o por caja (`bbox_*`, `lon`/`lat`) salta bloques. Medidas: `area_ea_m2` y `perimeter_geod_m` de referencia (`area_m2` y `perimeter_m` por zona UTM, ~0,2 %).
+
+**Columnas clave:** `comuna_sii` (código del SII, 5 dígitos, texto), `cut_com` y `dpa_snapshot_date` (CUT y foto de `division-territorial`, texto ISO), `manzana` y
+`predio` (enteros), `cod_destino` (una letra); registro: `avaluo_total`, `avaluo_exento`, `contribucion_semestral`, `cuota_trimestral`, `sup_terreno_m2`, `serie`
+(`A`/`N`), `cod_ubicacion` (`U`/`R`), `en_rol_cobro`, `direccion`; puntos: `direccion_predial`, `avaluo_total`, `lon`/`lat`; áreas: `ah_codigo`, `valor_unitario`,
+`superficie` (texto), `superficie_min`/`superficie_max`.
+
+Trampas:
+- **El código de comuna del SII no es el CUT** (`05101` Isla de Pascua → CUT `05201`; `15128` La Florida → `13110`; 335 de 347 códigos difieren) y **tres sectores del SII
+  (`13101`, `13134`, `13135`) comparten el CUT `13101`**. La llave del rol es `(comuna_sii, manzana, predio, snapshot_date)`, nunca `cut_com`. Para nombres y regiones: `comunas-sii`
+  (`nom_com`) o `division-territorial` por `cut_com` **y** `dpa_snapshot_date`; `dpa_snapshot_date` es texto (castear `snapshot_date` de `division-territorial` a texto al unir).
+  2018 usa la foto `2010-03-11` de la DPA y desde 2019 la base `2018-09-06`.
+- **Siempre filtrar por `snapshot_date`.** El rol **no es único** en `predios` ni en `roles-puntos` (2026_2: 6 092 805 filas para 5 776 985 roles; 9 405 129 filas para 8 951 355
+  roles); sí lo es en `roles-historicos` (9 655 566 filas, una por rol). Contar roles = roles distintos o el registro. En `predios` hay 390 filas con `geometry` y `bbox_*` nulos
+  (medido en 2026_2); filtrar con `bbox_xmin IS NOT NULL` (más barato que mirar la geometría).
+- Registro y cartografía no se corresponden 1 a 1: roles sin polígono (departamentos dentro de un mismo predio; en La Florida, más de la mitad) y sin punto (Isla de Pascua:
+  242 de 967); todos los puntos y casi todos los polígonos tienen fila de registro, con el mismo avalúo.
+- `K` en `cod_destino` y `E` en `cod_ubicacion` aparecen en los datos y no están en la documentación del SII; en la serie agrícola, `P` es casa patronal.
+- `areas-homogeneas`: `ah_codigo` se repite en polígonos disjuntos; `superficie` es texto con el punto como separador de miles; las dos versiones (`sni`) son particiones distintas
+  y no se suman. En la publicación del 2026-12 casi todas las zonas de `2025_SNE` valen 1,26 veces las de `2022` (98 % entre 1,255 y 1,265) y `2025_SNE` tiene más polígonos (23 630
+  frente a 14 292) con casi las mismas zonas.
+- Los avalúos son los del SII, no precios de mercado, y están en pesos de cada semestre (sin deflactar); el registro no trae el motivo de un cambio de avalúo. `fecha_publicacion`
+  es siempre nula en el registro.
+- No recorrer `roles-historicos` sin filtro: leer las 18 rutas del manifiesto en una sola consulta con filtro por `comuna_sii` (o por rol) o agregar un semestre.
 
 ### interoperabilidad / aire-salud
 
