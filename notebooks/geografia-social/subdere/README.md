@@ -1,7 +1,7 @@
 # SUBDERE — División Político Administrativa (límites comunales)
 
 Polígonos de las **comunas de Chile** con sus códigos CUT y los nombres oficiales de región,
-provincia y comuna, en GeoParquet, más la tabla de cambios de la DPA desde 1992. El notebook
+provincia y comuna, en GeoParquet, más la tabla de cambios de la DPA desde 1992 y la equivalencia con los códigos de comuna del SII y de la Tesorería. El notebook
 `demo.ipynb` compara la foto de **2000-05-08** (13 regiones) con la base **2018-09-06**
 (16 regiones) y explica cada diferencia con la ley que la produjo.
 
@@ -13,8 +13,11 @@ s3://do-datopia/categoria=geografia-social/pais=cl/fuente=subdere/
 ├── tipo=division-territorial/version=v1/
 │   ├── snapshot_date=YYYY-MM-DD/part-<run_id>-00000.parquet   ← una foto por fecha (342–346 comunas)
 │   └── manifest.json                                         ← partes vigentes, filas y bytes por foto
-└── tipo=division-territorial-cambios/version=v1/
-    ├── part-<run_id>-00000.parquet                           ← tabla de cambios (plana)
+├── tipo=division-territorial-cambios/version=v1/
+│   ├── part-<run_id>-00000.parquet                           ← tabla de cambios (plana)
+│   └── manifest.json
+└── tipo=division-territorial-codigos/version=v1/
+    ├── snapshot_date=YYYY-MM-DD/part-<run_id>-00000.parquet ← códigos SII y Tesorería (347 filas por foto)
     └── manifest.json
 ```
 
@@ -64,4 +67,14 @@ fusionó en ella y el catálogo público solo declara `v1`. Cualquier ruta con `
 del censo (INE), de `establecimientos-salud` (DEIS) y de `division-territorial-censal` apuntan al `cut_com` de
 `division-territorial` (unir siempre por `cut_com` **y** `snapshot_date` cuando importa la vigencia).
 
-Licencia de los datos: CC BY-NC-SA 4.0.
+**Códigos del SII y de la Tesorería.** `division-territorial-codigos` (sección 10 del notebook) traduce los códigos de comuna del
+SII (`cut_com_conara_sii`, 5 dígitos) y de la Tesorería (`cut_com_tesoreria`, 3 dígitos) al CUT (`cut_com`); `nom_com_conara_sii` es el
+nombre como lo escribe el SII. Hay una copia por foto de la DPA, en la partición `snapshot_date` (`2010-03-11` y `2018-09-06`):
+solo cambian los CUT de las 21 comunas de Ñuble. Filtrar o unir siempre por esa fecha.
+
+> **Advertencia: Santiago se repite.** El SII divide la comuna de Santiago en tres códigos (`13101`, `13134` Santiago Oeste y `13135`
+> Santiago Sur), todos con `cut_com` `13101`. Unir por `cut_com` con `division-territorial` repite tres veces la comuna y su polígono, y
+> triplica sus sumas, conteos y áreas. Para una fila por comuna, excluir `13134` y `13135`; si los datos vienen por código
+> del SII, agregarlos antes por `cut_com` (excluirlos perdería datos).
+
+Licencia de los datos: CC BY-NC-SA 4.0 (`division-territorial-codigos` no declara licencia propia: rige la del catálogo por defecto).
