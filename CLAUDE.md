@@ -384,12 +384,13 @@ vienen en minúscula y sin tildes; las etiquetas cambian entre censos (`departam
 
 ### geografia-social / subdere
 
-**Ruta S3 (base):** `s3://do-datopia/categoria=geografia-social/pais=cl/fuente=subdere/` — dos tablas:
+**Ruta S3 (base):** `s3://do-datopia/categoria=geografia-social/pais=cl/fuente=subdere/` — tres tablas:
 
 | `tipo=` / `version=` | Contenido | Escala |
 |---|---|---|
 | `division-territorial/version=v1` | Comunas con polígono (los archivos declaran GeoParquet **2.0**), códigos CUT y nombres oficiales | 342–346 filas por foto, ~90 MB por foto |
 | `division-territorial-cambios/version=v1` | Un registro por unidad cambiada por cada ley/decreto, con `norma_url` | ~900 filas |
+| `division-territorial-codigos/version=v1` | Códigos de comuna del SII (`cut_com_conara_sii`) y de la Tesorería (`cut_com_tesoreria`), nombre del SII (`nom_com_conara_sii`) y su `cut_com`; partición `snapshot_date=` (`2010-03-11`, `2018-09-06`) | 347 filas por foto |
 
 **Particiones (solo `division-territorial`):** `snapshot_date=YYYY-MM-DD/part-<run_id>-00000.parquet`. Base
 `2018-09-06`; fotos reconstruidas `2000-05-08` … `2010-03-11`. Leer las rutas de `manifest.json` (`parts[].file`),
@@ -409,6 +410,9 @@ Trampas:
 - Al crear una región sus comunas cambian de código: comparar fotos con el puente de `traslado` de la tabla de cambios.
 - La tabla de cambios escribe los nombres como la ley (con erratas); los nombres oficiales salen de las fotos.
 - Antártica Chilena (`12202`) sin geometría ni superficie.
+- `division-territorial-codigos`: filtrar o unir siempre por `snapshot_date` (sin eso, dos filas por código). **Santiago está tres veces** (`13101`, `13134`,
+  `13135`, todos con `cut_com` `13101`): unir por `cut_com` con los límites triplica sus sumas y áreas. Una fila por comuna: excluir `13134` y `13135`; datos por
+  código del SII: agregar antes por `cut_com`.
 - `ST_Transform(geometry, 'EPSG:4326', 'EPSG:32719', always_xy := true)` (sin `always_xy` los ejes se invierten).
 
 ### geografia-social / osm
