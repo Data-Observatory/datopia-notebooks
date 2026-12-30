@@ -43,7 +43,6 @@ con.execute("INSTALL spatial")
 con.execute("LOAD spatial")
 con.execute("SET threads=128")
 con.execute("SET enable_progress_bar=false")
-con.execute("SET TimeZone='America/Santiago'")
 
 tiempos = {}
 

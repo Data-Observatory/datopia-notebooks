@@ -20,8 +20,9 @@ con.execute(f"""
 """)
 ```
 
-**Formato long, con claves surrogate.** Una fila por (`fecha`, `estacion_fk`, `variable_fk`,
-`periodicidad_fk`). `estacion_fk`/`variable_fk` son enteros — hay que hacer `JOIN` contra
+**Formato long, con claves surrogate.** Una fila por (`timestamp_utc`, `estacion_fk`, `variable_fk`,
+`periodicidad_fk`): `timestamp_utc` es el instante de la medición y `fecha` su día en hora de
+Chile (`America/Santiago`); `year`/`month`/`day` salen de `fecha`. `estacion_fk`/`variable_fk` son enteros — hay que hacer `JOIN` contra
 `tipo=estaciones`/`tipo=variables` para obtener los códigos legibles (`estacion_id`,
 `variable_code`; ver `demo.ipynb`, sección 2, para el patrón). `periodicidad_fk`: `0=horario,
 1=diario, 2=discreto` (sin tabla de referencia, son solo 3 valores fijos). El promedio diario de
@@ -37,7 +38,7 @@ el código interno numérico de SINCA.
 `tipo=calidad`). Los días recientes suelen estar en preliminar/no validado — este notebook no
 filtra por calidad para no perder los meses más recientes; para análisis riguroso, filtrar
 `calidad_id IN (1, 2)`. El pipeline nunca elimina filas: siempre corrige "in place" (sobrescribe
-con el valor más reciente/mejor calidad para esa fecha-estación-variable-periodicidad).
+con el valor más reciente/mejor calidad para esa instante-estación-variable-periodicidad).
 
 **`tipo=estaciones` usa SCD-2.** `fecha_fin IS NULL` = fila activa. `fecha_inicio`/`fecha_fin`
 son sobre la ficha de la estación (nombre, propietario, coordenadas, etc.), no sobre sus

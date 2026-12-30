@@ -523,7 +523,7 @@ Trampas:
 respiratorias de una comuna cuando sube el MP2,5?" uniendo los otros cuatro dominios:
 
 - **SINCA**: `tipo=medicion-diaria` (MP2,5 = `variable_fk` 13, promedio diario = `periodicidad_fk` 1) ×
-  `tipo=estaciones` (`lon`/`lat`).
+  `tipo=estaciones` (`lon`/`lat`). `fecha` es el día en hora de Chile (el instante es `timestamp_utc`).
 - **DEIS**: hechos × `establecimientos-salud` (`cut_com`) × `codigos-rem` (prestaciones respiratorias
   `03020201` SBO, `03020301` neumonía, `03020401` otras, `03020402` asma; `col01` = total ambos sexos).
 - **INE**: censo 2024 (`version=v1w`), población comunal = `SUM(total_personas)` de `viviendas` filtrado por `cut_com`
