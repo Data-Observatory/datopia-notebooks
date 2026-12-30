@@ -194,7 +194,7 @@ notebooks en el campo opcional `notebooks`.
 
 #### Posiciones GPS diarias (RED Movilidad) — notebook `posiciones.ipynb`
 
-Notebook: `notebooks/transporte/dtpm/posiciones.ipynb`. Las posiciones viven en `fuente=dtpm` (antes `fuente=dtpm`; el id del dataset
+Notebook: `notebooks/transporte/dtpm/posiciones.ipynb`. Las posiciones viven en `fuente=dtpm` (antes `fuente=red-movilidad`; el id del dataset
 pasó a `transporte_cl_dtpm_posicion_diaria_v1`).
 
 **Ruta S3:**
@@ -202,8 +202,8 @@ pasó a `transporte_cl_dtpm_posicion_diaria_v1`).
 s3://do-datopia/categoria=transporte/pais=cl/fuente=dtpm/tipo=posicion-diaria/version=v1/
 ```
 
-**Particiones:** `year=YYYY/month=MM/day=DD/part-N.parquet`
-**Cobertura:** 2025-09-09 → ayer (~275 días, actualización diaria ~02:30 UTC)
+**Particiones:** `year=YYYY/month=MM/day=DD/part-N.parquet`, por día en hora de Chile (columna `fecha`)
+**Cobertura:** 2025-09-09 → ayer (actualización diaria, antes de las 08:00 UTC)
 **Formato:** GeoParquet — geometría WKB, requiere DuckDB con `spatial`. Los 377 archivos diarios declaran
 GeoParquet 1.0.0 en su metadato `geo` (verificado el 2026-11-12); ver "GeoParquet: versiones y lectores"
 **Escala:** ~7–13 M filas/día · ~7 000–7 500 vehículos/día · ~140–260 MB/día
@@ -212,7 +212,8 @@ GeoParquet 1.0.0 en su metadato `geo` (verificado el 2026-11-12); ver "GeoParque
 
 | Columna | Tipo | Descripción |
 |---|---|---|
-| `timestamp_gps_utc` | timestamp | Tiempo GPS (UTC). Sort key primario. |
+| `timestamp_utc` | timestamp | Tiempo GPS (UTC). Sort key primario. |
+| `fecha` | date | Día en hora de Chile (`America/Santiago`) de `timestamp_utc`. |
 | `timestamp_insertion_utc` | timestamp | Inserción en base DTP (UTC). |
 | `plate` | string | Patente del bus, ej. `BJFP-93`. Sort key secundario. |
 | `way` | string | Sentido: `I`=Ida, `R`=Retorno, vacío=sin sentido. |
@@ -224,7 +225,7 @@ GeoParquet 1.0.0 en su metadato `geo` (verificado el 2026-11-12); ver "GeoParque
 | `operator_number` | int | Identifica la concesión o unidad; lo fija la familia del código de servicio. |
 | `geometry` | binary | WKB Point EPSG:4326. Predicados espaciales solo vía DuckDB. |
 
-No existe columna `hour` — usar `EXTRACT(HOUR FROM timestamp_gps_utc)::INTEGER`.
+No existe columna `hour` — usar `EXTRACT(HOUR FROM timestamp_utc AT TIME ZONE 'America/Santiago')::INTEGER` (hora de Chile).
 `bus_route_assigned` y `bus_route_consle` son códigos internos de servicio del DTPM: `T` + id del servicio + modificador opcional
 + variante de 2 dígitos + letra de sentido (`I` = `direction_id` 0 del GTFS, `R` = 1); `T<n>TS` = sin servicio asignado. Ninguna
 clave del GTFS une las posiciones con las rutas del GTFS.
@@ -269,8 +270,8 @@ cada tabla (y una columna de cada lado en el SELECT) para que el plan del MCP cu
 - `gtfs-transfers` une tres esquemas de columnas (solo 2024-10 a 2026-02) y no tiene clave primaria.
 - Datos tal como se publicaron: `GTFS_20200926` tiene `stop_times` con 3 887 filas que apuntan a 136 paradas
   inexistentes; `GTFS_20180922` repite la parada `PG1142`; `GTFS_20241109` tiene una parada sin `stop_id`.
-- Las posiciones GPS (`fuente=dtpm`) se particionan por día UTC; para cruzarlas con `fecha_servicio` convertir antes
-  a hora de Santiago.
+- Las posiciones GPS (`fuente=dtpm`) se particionan por día de Santiago; su columna `fecha` se cruza directamente con
+  `fecha_servicio`.
 
 ### salud / deis-rem
 

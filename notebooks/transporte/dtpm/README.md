@@ -13,9 +13,9 @@ Dataset de posiciones GPS del sistema de transporte público RED Movilidad (Regi
 
 ### Notas sobre los datos
 
-**Tiempos en UTC.** El campo `timestamp_gps_utc` está en UTC. Para análisis en hora local usar la zona `America/Santiago`, que maneja el horario de verano automáticamente (UTC-3 en octubre–marzo, UTC-4 en abril–septiembre).
+**Tiempos.** `timestamp_utc` es el instante GPS en UTC y `fecha` su día en hora de Chile (`America/Santiago`). Para obtener la hora local: `timestamp_utc AT TIME ZONE 'America/Santiago'`, que maneja el horario de verano (UTC-3 o UTC-4).
 
-**Particionado por día UTC.** Los archivos están organizados en `year=/month=/day=` según día UTC, no local. Un día UTC comienza a las 20:00–21:00 hora chilena del día anterior, por lo que al filtrar por fecha local es necesario cargar el día UTC siguiente y aplicar el filtro en la consulta.
+**Particionado por día de Chile.** `year=/month=/day=` son las partes de `fecha`: cada partición es un día calendario de Santiago (23, 24 o 25 horas), que comienza a las 03:00 o 04:00 UTC. Para filtrar por fecha, usar las rutas de partición o la columna `fecha`.
 
 **Formato GeoParquet.** La columna `geometry` contiene puntos WKB en EPSG:4326 (WGS 84). Los archivos declaran GeoParquet 1.0.0 en su metadato `geo` (verificado el 2026-11-12 en los 377 archivos diarios); los datasets nuevos del Lakehouse usan 1.1. Las consultas espaciales requieren la extensión `spatial` de DuckDB.
 
@@ -81,8 +81,8 @@ Santiago). Hay fechas sin feed y feeds de evento especial que rigen un solo día
 **Formato.** Solo `gtfs-stops` (puntos) y `gtfs-shapes-lineas` (una línea por `shape_id`) son GeoParquet
 (versión 1.1); el resto es Parquet. Las consultas espaciales requieren la extensión `spatial` de DuckDB.
 
-**Relación con las posiciones.** Las posiciones GPS de la flota (ver arriba) se particionan por día UTC;
-para cruzarlas con `fecha_servicio` hay que convertir antes la hora UTC a hora de Santiago.
+**Relación con las posiciones.** Las posiciones GPS de la flota (ver arriba) llevan la columna `fecha`
+(día de Santiago), que se cruza directamente con `fecha_servicio`.
 
 ## Archivos
 

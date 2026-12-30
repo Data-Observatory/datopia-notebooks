@@ -19,6 +19,8 @@
     ["`geometry` es GeoParquet (WKB, EPSG:4326)", "`geometry` is GeoParquet (WKB, EPSG:4326)"],
     ["Filtrar en DuckDB (una hora + una caja) y traer a geopandas solo el resultado: un día son ~10 M de puntos", "Filter in DuckDB (one hour + one box) and bring only the result into geopandas: one day is ~10 M points"],
     ["Filtrar en DuckDB (una hora + una caja) y traer a sf solo el resultado: un día son ~10 M de puntos", "Filter in DuckDB (one hour + one box) and bring only the result into sf: one day is ~10 M points"],
+    ["La partición year/month/day es el día en hora de Chile (columna `fecha`); `timestamp_utc` está en UTC", "The year/month/day partition is the day in Chile time (column `fecha`); `timestamp_utc` is in UTC"],
+    ["09:00 a 10:00 en Chile", "09:00 to 10:00 in Chile"],
     ["centro de Santiago", "downtown Santiago"],
     ["tu-email@ejemplo.com", "your-email@example.com"],
     ["tu-contraseña", "your-password"]
