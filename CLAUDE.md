@@ -221,7 +221,7 @@ GeoParquet 1.0.0 en su metadato `geo` (verificado el 2026-11-12); ver "GeoParque
 | `bus_route_assigned` | string | Código interno de servicio del DTPM asignado al bus, ej. `T201 03I`. |
 | `operator_name` | string | Código de ruta o servicio (no el nombre de una empresa), hermano de `operator_number`. |
 | `speed` | float | Velocidad instantánea (km/h). |
-| `direction` | int | Dirección cardinal 0–7: 0=N 1=NE 2=E 3=SE 4=S 5=SW 6=W 7=NW. |
+| `direction` | int | Rumbo 0–8: 1=NE 2=E 3=SE 4=S 5=SW 6=W 7=NW 8=N; 0 sin rumbo consistente. Significado inferido del movimiento de los buses; la fuente no publica la tabla. |
 | `operator_number` | int | Identifica la concesión o unidad; lo fija la familia del código de servicio. |
 | `geometry` | binary | WKB Point EPSG:4326. Predicados espaciales solo vía DuckDB. |
 
